@@ -46,12 +46,14 @@
   <div class="hello" id="hello"><p>I design things. Then I build them.</p></div>
   <h1 class="sr">Aaditya Sabharwal</h1>
   <div id="name" aria-hidden="true"></div>
+  <button id="ask-sun" type="button">This month’s petal. Why is one of them gold?</button>
   <div class="hint" id="hint">Scroll</div>
 </div></header>
 
 <style>
 /* The list. Every name stands on a line, and where the word is a Hindi word, it hangs there too. */
-#work{--fh:clamp(38px,5.6vw,92px);color:var(--ink);padding:clamp(60px,11vh,120px) 0 calc(var(--fh)*.8 + clamp(50px,9vh,100px))}
+#work{--fh:clamp(38px,5.6vw,92px);color:var(--ink);padding:clamp(64px,8.5vh,96px) 0 calc(var(--fh)*.8 + clamp(50px,9vh,100px))}
+#work h2{font-size:clamp(28px,3vw,50px);padding:0 clamp(18px,5vw,80px);margin-bottom:clamp(0px,1vh,12px)}@media(max-width:899px){#work h2{font-size:clamp(21px,6.3vw,44px)}}
 #list{list-style:none;margin:0;padding:0}
 #list a{display:grid;--hang:calc(var(--fh)*.76);grid-template-columns:minmax(0,1fr) minmax(0,17em) calc(var(--hang)*5.95);align-items:end;gap:0 clamp(18px,3vw,50px);position:relative;text-decoration:none;padding:calc(var(--fh)*.5) clamp(18px,5vw,80px) 0;border-bottom:calc(var(--fh)*.086) solid;transition:opacity .3s}
 #list strong{font-weight:850;font-size:clamp(40px,5.5vw,94px);letter-spacing:-.045em;word-spacing:.06em;line-height:.84;text-transform:uppercase;margin-bottom:-.086em;margin-left:-.045em;font-stretch:78%;white-space:nowrap;transition:font-stretch .5s cubic-bezier(.3,0,.1,1)}
@@ -65,7 +67,7 @@
 @media(min-width:900px) and (max-width:1240px){#list a{grid-template-columns:minmax(0,1fr) minmax(0,12em) calc(var(--hang)*5.95)}#list em{font-size:15px}}
 @media(max-width:899px){#list a{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--fh)*.9)}#list em{order:-1;padding:0 0 12px;max-width:30ch}#list strong{font-size:min(11.6vw,92px)}#list img{display:none}#list .hang{font-size:27px;top:0;margin-top:calc(-1em*var(--hk,.022) - var(--fh)*.086)}#work{--fh:27px}#list strong{letter-spacing:-.05em}}
 </style>
-<section id="work"><h2 class="sr">Work</h2><div id="rows"><ul id="list"></ul><button class="ask lotus" id="list-lotus" type="button"><span class="bloom" aria-hidden="true"></span><span class="go">Why a lotus?</span></button></div></section>
+<section id="work"><h2>Projects I’ve worked on</h2><div id="rows"><ul id="list"></ul><button class="ask lotus" id="list-lotus" type="button"><span class="bloom" aria-hidden="true"></span><span class="go">Why a lotus?</span></button></div></section>
 
 <style>
 /* The projects share one ground (#ground). It changes colour while one project dissolves and the next comes up, so there's no edge between them. --over is how much of the next one's scroll happens under this one. */
@@ -215,18 +217,20 @@
 .mail button{font:700 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--cream);cursor:pointer}
 #else{display:flex;flex-wrap:wrap;gap:4px clamp(24px,4vw,60px);margin-top:clamp(28px,5vh,56px);font-size:clamp(20px,2.2vw,32px)}
 #join{height:230vh;background:var(--cream);color:var(--ink)}
-#foot{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,3vw,40px) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;font-size:15px;font-weight:600}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,3vw,40px) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;font-size:15px;font-weight:600}
 #foot p{max-width:none}#foot{align-items:end}
 /* The Konark wheel, read the way it's read there: midnight at the top, anticlockwise, three minutes to a bead. */
 #made{display:flex;align-items:end;gap:16px;line-height:1.45;font-weight:600}#wheel{flex:none;width:clamp(84px,9vw,132px)}#wheel svg{display:block;width:100%;height:auto}#made .go{padding:6px 0}#made .go:before{top:3px}#made .go:after{bottom:4px}
+#ask-moon{display:flex;align-items:center;gap:14px;line-height:1.45;font-weight:600}#moon{flex:none;width:48px;height:48px}#moon svg{display:block;width:100%;height:100%}#ask-moon .go{padding:6px 0}#ask-moon .go:before{top:3px}#ask-moon .go:after{bottom:4px}#ask-moon{white-space:nowrap;flex:none}@media(min-width:1000px){#foot{flex-wrap:nowrap;align-items:end}#ask-moon,.tiny{padding-bottom:6px}.tiny{white-space:nowrap;flex:none}}
 .tiny{display:flex;align-items:center;gap:13px;font-size:16px}#cel{width:48px;height:48px;flex:none;border:1.5px solid;background:url(img/frames.png) 0 0/800% 100%;animation:cel 1.6s steps(1) infinite}@keyframes cel{0.0%{background-position-x:0.000%}12.5%{background-position-x:14.286%}25.0%{background-position-x:28.571%}37.5%{background-position-x:42.857%}50.0%{background-position-x:57.143%}62.5%{background-position-x:71.429%}75.0%{background-position-x:85.714%}87.5%{background-position-x:100.000%}}
 #saath{position:absolute;left:18px;right:18px;text-align:center;max-width:none;opacity:0}@media(max-width:560px){#saath .both{display:none}}
+@media(max-width:700px){#foot{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;font-size:14px;line-height:1.35;padding-bottom:14px}#made{grid-column:1/-1;gap:12px;align-items:center}#wheel{width:64px}#ask-moon,.tiny{gap:10px;align-items:center;font-size:14px;line-height:1.35}#moon,#cel{width:40px;height:40px}.tiny .more{display:none}}
 </style>
 <footer id="contact"><div class="in"><h2>Let’s build something together</h2><p>I work with people, side by side. If you’re making something and it needs a designer who also writes the code, tell me what it is and where it’s stuck.</p>
 <div class="mail"><a href="mailto:aaditya.sabharwal26@iimb.ac.in">aaditya.sabharwal26@iimb.ac.in</a><button id="copy">Copy email</button></div>
 <div id="else"><a class="go" href="https://www.behance.net/aadityasabharw1">Behance</a><a class="go" href="https://www.linkedin.com/in/aaditya-sabharwal-ab620422a/">LinkedIn</a><a class="go" href="https://github.com/AadityaS15">GitHub</a><a class="go" href="https://x.com/chillichapato">X</a><a class="go" href="https://aadityasabharwal.substack.com">Substack</a></div></div>
 <div id="join" data-p data-k="join"><div class="pin"><div id="name2" aria-hidden="true"></div>
-  <p class="dict" id="saath"><b>saath</b> <span class="ipa">/saːt̪ʰ/</span> <i>adverb</i> &nbsp;together<span class="both">, in Hindi and in Punjabi</span></p><div id="foot"><button class="ask" id="made" type="button"><span id="wheel" aria-hidden="true"></span><span>Made in Delhi. <span id="delhi"></span><br><span class="go">What’s this wheel?</span></span></button><p class="tiny"><i id="cel" role="img" aria-label="Eight small drawings of a circle breaking out of a box"></i>One circle, no words. Abstract storytelling in eight frames.</p></div></div></div>
+  <p class="dict" id="saath"><b>saath</b> <span class="ipa">/saːt̪ʰ/</span> <i>adverb</i> &nbsp;together<span class="both">, in Hindi and in Punjabi</span></p><div id="foot"><button class="ask" id="made" type="button"><span id="wheel" aria-hidden="true"></span><span>Made in Delhi. <span id="delhi"></span><br><span class="go">What’s this wheel?</span></span></button><button class="ask" id="ask-moon" type="button"><span id="moon" aria-hidden="true"></span><span>Tonight is <span id="moon-t"></span><br><span class="go">Why is there a moon?</span></span></button><p class="tiny"><i id="cel" role="img" aria-label="Eight small drawings of a circle breaking out of a box"></i><span>One circle, no words.<br><span class="more">Abstract storytelling in eight frames.</span></span></p></div></div></div>
 </footer>
 </div>
 
@@ -677,6 +681,8 @@
 <style>
 /* The story behind an object. The object itself grows out of its place on the page and lands here. */
 #story{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:auto;overscroll-behavior:contain;background:var(--sb);color:var(--sf)}#story::backdrop{background:none}
+#ghati{position:fixed;z-index:1;left:0;top:0;width:clamp(150px,15vw,220px);opacity:0;visibility:hidden}#ghati svg{display:block;width:100%;height:auto}
+#ask-sun{position:absolute;left:50%;bottom:16px;translate:-50% 0;opacity:0;pointer-events:none;font:700 16px Archivo,sans-serif;min-height:44px;border:0;border-radius:8px;padding:0 18px;background:var(--ink);color:var(--cream)}#ask-sun:focus-visible{opacity:1;pointer-events:auto;z-index:5}#name canvas{cursor:pointer}
 #story .in{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,6vw,100px);align-items:center;padding:clamp(72px,11vh,110px) clamp(18px,5vw,80px) clamp(40px,7vh,80px)}
 #story .thing{justify-self:center;width:min(100%,70svh)}#story .thing svg{display:block;width:100%;height:auto;overflow:visible}
 #story h2{font-size:clamp(42px,6vw,96px);margin-left:-.04em}#story .t{display:grid;gap:18px;justify-items:start}#story p{max-width:48ch;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
@@ -685,6 +691,7 @@
 #story[data-k=horses] .in{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(30px,6vh,64px)}#story[data-k=horses] .thing{width:min(100%,1180px);justify-self:start}#story[data-k=horses] .t{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px clamp(28px,6vw,100px)}#story[data-k=horses] h2{grid-column:1/-1}
 @media(max-width:820px){#story .in,#story[data-k=horses] .t{grid-template-columns:minmax(0,1fr)}#story .in{align-content:start;gap:26px}#story .thing{width:min(100%,44svh)}#story[data-k=horses] .thing{width:100%}}
 </style>
+<button class="ask" id="ghati" type="button" aria-label="A sinking bowl. What is it?"><svg viewBox="-110 -60 220 130" aria-hidden="true"><defs><clipPath id="air"><path d="M-110 -60H110V0H-110Z"/></clipPath><clipPath id="wet"><path d="M-110 0H110V80H-110Z"/></clipPath><clipPath id="cup"><path d="M-38 0A38 38 0 0 0 38 0Z"/></clipPath></defs><g clip-path="url(#air)"><g class="b"><path d="M-42 0A42 42 0 0 0 42 0Z" fill="currentColor"/><path d="M-38 0A38 38 0 0 0 38 0Z" fill="#C7793A"/><path d="M-47 -4H47V2H-47Z" fill="currentColor"/></g></g><g clip-path="url(#wet)" ><g class="b"><path d="M-42 0A42 42 0 0 0 42 0Z" fill="currentColor"/><path d="M-38 0A38 38 0 0 0 38 0Z" fill="#8F5122"/><g clip-path="url(#cup)"><path class="w" d="M-40 0H40V44H-40Z" fill="#3E63B5"/></g><path d="M-47 -4H47V2H-47Z" fill="currentColor"/></g></g><path class="l" fill="none" stroke="currentColor" stroke-width="5"/><g class="r" fill="none" stroke="currentColor" stroke-width="3"><path d="M-84 15h34M50 15h34"/><path d="M-62 29h22M40 29h22"/></g></svg></button>
 <dialog id="story" aria-labelledby="story-h"><button id="story-x" type="button">Close</button><div class="in"><div class="thing" id="story-thing" aria-hidden="true"></div><div class="t" id="story-t"></div></div></dialog>
 
 <script src="cheriyal/cheriyal.js"></script>
