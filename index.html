@@ -18,11 +18,13 @@
 <body>
 <div id="bar"><a href="#top" aria-label="Aaditya Sabharwal, back to the start" id="bar-mark"></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div>
 <div id="home">
-<div id="ground" aria-hidden="true"></div>
+<canvas id="ground" width="1" height="64" aria-hidden="true"></canvas>
 
 <style>
 /* The opening: a sun, a line, a name. Then the page opens along the line. */
 #top{height:400vh;background:var(--cream)}
+/* These two fill the screen even after a phone's address bar has slid away. What you read stays inside the smaller height. */
+#top .pin,#many .pin{height:100vh;height:100lvh}
 #tun,#field{position:absolute;inset:0;width:100%;height:100%}
 .half{position:absolute;left:0;right:0;background:var(--cream);color:var(--ink);will-change:transform}
 .half.up{top:0;height:var(--L);overflow:hidden}.half.dn{top:var(--L);bottom:0}
@@ -31,9 +33,9 @@
 .lat{position:absolute;bottom:0;left:0;font-weight:850;letter-spacing:-.04em;word-spacing:.06em;line-height:.84;text-transform:uppercase;white-space:nowrap;margin-bottom:-.086em}
 .w{position:absolute;left:0;top:0;font-weight:600;font-style:normal;line-height:1;white-space:nowrap;color:var(--ink)}
 .w.arch{color:var(--cream);-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill}
-.door{position:absolute;left:50%;top:50%;display:grid;place-items:center;text-align:center;will-change:transform}
+.door{position:absolute;left:50%;top:50vh;top:50svh;display:grid;place-items:center;text-align:center;will-change:transform}
 .door>b{font:600 min(12vw,23svh)/1 var(--hi);white-space:nowrap}.door .dict{margin-top:-.1em}
-.hint{position:absolute;left:50%;bottom:20px;translate:-50% 0;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:20px;bottom:calc(100lvh - 100svh + 20px);translate:-50% 0;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
 .hello{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(18px,7vw,110px);opacity:0}
 .hello p{font-size:clamp(38px,8.4vw,136px);line-height:.94;font-weight:850;letter-spacing:-.045em;word-spacing:.07em;max-width:13ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -65,7 +67,7 @@
 
 <style>
 /* The projects share one ground (#ground). It changes colour while one project dissolves and the next comes up, so there's no edge between them. --over is how much of the next one's scroll happens under this one. */
-#ground{position:fixed;inset:0;z-index:-1;background:var(--cream)}
+#ground{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:var(--cream)}
 .job{--over:45vh;height:calc(185vh + var(--over));color:var(--f);pointer-events:none}
 .job~.job,.job~#other{margin-top:calc(-1*var(--over))}
 .job .pin>*{pointer-events:auto}.job.away .pin>*{pointer-events:none}
@@ -77,7 +79,8 @@
 .job .l{font-size:clamp(19px,1.8vw,27px);line-height:1.32}
 .job small{font-size:15px;line-height:1.45;max-width:46ch;opacity:.9}
 .v{position:relative;aspect-ratio:1200/690;overflow:hidden;border-radius:6px}.v>img{width:100%;height:100%;object-fit:cover}
-@media(max-width:820px){.job .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px}.job h2.on{font-size:clamp(40px,13.6vw,98px)}.job h2.on.long{font-size:clamp(36px,11vw,84px)}.job h2.on>i{width:100vw}}
+/* On a phone everything is sized from the height that's really left under the menu, so a title never runs into it */
+@media(max-width:820px){.job .pin{grid-template-columns:minmax(0,1fr);align-content:safe center;gap:clamp(10px,2.7svh,26px);padding:64px 18px clamp(10px,2.4svh,22px)}.job .t{gap:clamp(7px,1.7svh,18px)}.job .l{font-size:clamp(16px,2.7svh,21px);line-height:1.3}.job small{font-size:clamp(13.5px,2.15svh,15.5px);line-height:1.38}.job .go{padding:7px 0}.job .go:before{top:4px}.job .go:after{bottom:4px}.job h2.on{font-size:min(13.6vw,9.6svh)}.job h2.on.long{font-size:min(11vw,8.4svh)}.job h2.on>i{width:100vw}.job .v,.job .win,.job .gate{width:min(100%,58svh)}.job .num{font-size:clamp(32px,6.4svh,52px)}}
 .night::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) 64%,transparent 0,transparent calc(var(--r,8)*1%),#04060f calc(var(--r,8)*1% + 16%));opacity:.94}.num{font-weight:850;font-size:clamp(40px,5vw,84px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 </style>
 <main>
@@ -100,7 +103,7 @@
 .fit button{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px #fff3}
 .fit button.g{width:auto;border-radius:22px;padding:0 15px;background:#ffffff17;color:inherit;font:600 15px Archivo,sans-serif}
 .fit button[aria-pressed=true]{outline:2px solid #eef3ea;outline-offset:3px}
-@media(max-width:820px){.fit{margin-top:12px;gap:10px 16px}.fit span{display:none}}
+@media(max-width:820px){.fit{margin-top:clamp(8px,1.8svh,14px);gap:clamp(6px,1.3svh,10px) 14px}.fit span{display:none}.fit button{width:clamp(36px,6.4svh,44px);height:clamp(36px,6.4svh,44px)}}
 </style>
 <section class="job" id="work-akshayguna" data-p data-k="win" style="--b:#0c110d;--f:#eef3ea"><div class="pin">
   <div class="t"><h2 class="on long"><span>Akshayguna<sup>™</sup></span><i></i></h2><p class="l">My family’s interiors business in Delhi. I gave it a brand identity and a website where you can see your door before it’s made.</p><small>It has helped bring in more sales. Notable clients include One8 Select.</small><a class="go" href="https://akshayguna.in">Open akshayguna.in</a></div>
@@ -115,7 +118,7 @@
   <div class="gate" id="gate"><div class="sw"><button aria-pressed="true" id="in">In the office</button><button aria-pressed="false" id="out">Outside</button></div><b id="say" aria-live="polite">Allowed</b><p id="why">Office network and a known computer. The list opens.</p></div>
 </div></section>
 
-<style>.roll{position:relative;padding:20px 0}.roll .v{border-radius:0;clip-path:inset(calc((1 - var(--o,1))*48%) 0);background:#fff}.rod{position:absolute;left:-14px;right:-14px;height:30px;border-radius:15px;background:linear-gradient(#5b2a10,#c98a4b 30%,#8a4d22 60%,#3d1a09);box-shadow:0 8px 18px #0006;top:calc(50% - 15px);translate:0 calc(var(--d)*var(--o,1)*var(--h,0px))}</style>
+<style>@media(max-width:820px){.roll{width:min(100%,56svh)}}.roll{position:relative;padding:20px 0}.roll .v{border-radius:0;clip-path:inset(calc((1 - var(--o,1))*48%) 0);background:#fff}.rod{position:absolute;left:-14px;right:-14px;height:30px;border-radius:15px;background:linear-gradient(#5b2a10,#c98a4b 30%,#8a4d22 60%,#3d1a09);box-shadow:0 8px 18px #0006;top:calc(50% - 15px);translate:0 calc(var(--d)*var(--o,1)*var(--h,0px))}</style>
 <section class="job" id="work-cheriyal" data-p data-k="roll" style="--b:#8a0303;--f:#fff3d2"><div class="pin">
   <div class="t"><h2 class="on"><span>Cheriyal Studio</span><i></i></h2><p class="l">An old scroll painter answers a question in his own voice, and someone far away learns to paint from it.</p><small>Two phones, one for each of them. His speaks Telugu and never needs him to read.</small><a class="go" href="#cheriyal-studio">Try both phones</a></div>
   <div class="roll" id="roll"><div class="v"><svg id="cloth" viewBox="0 0 1200 690" style="display:block;width:100%;height:100%" role="img" aria-label="A painted cloth of seven flowered borders. Each border is one recording."></svg></div><i class="rod" style="--d:-1"></i><i class="rod" style="--d:1"></i></div>
@@ -133,7 +136,7 @@
 .ten button{aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;position:relative;border-radius:50%;max-height:56px}
 .ten button::before{content:"";position:absolute;inset:8%;border-radius:50%;border:3px solid #151412;transition:background .25s}.ten button[data-on=true]::before{background:#151412}
 .plus p{font-size:16px;max-width:none}
-@media(max-width:820px){.plus{gap:10px}.plus svg{max-height:25svh}.plus p{font-size:15px;line-height:1.35}#work-unacademy .pin{gap:12px}#work-unacademy .t{gap:11px}}
+@media(max-width:820px){.plus{gap:clamp(5px,1.3svh,12px)}.plus svg{max-height:24svh}.plus p{font-size:clamp(13.5px,2.1svh,15px);line-height:1.35}#work-unacademy .pin{gap:clamp(4px,1.4svh,14px)}#work-unacademy .t{gap:clamp(6px,1.4svh,12px)}}
 </style>
 <section class="job" id="work-unacademy" data-p data-k="plus" style="--b:#E0A93F;--f:#151412"><div class="pin">
   <div class="t"><h2 class="on long"><span>Unacademy Plus</span><i></i></h2><p class="l">How do you sell a ₹3,999 exam course when one student from ads costs ₹2,350? You make sure most of them don’t come from ads.</p><small>From a case competition held for Unacademy at my college, IIM Bangalore, in December 2026.</small><a class="go" href="#unacademy-plus">Read the case</a></div>
@@ -145,7 +148,7 @@
 .plate{position:relative;aspect-ratio:1;width:min(100%,70svh);margin:auto}.plate img{position:absolute;inset:9%;width:82%;height:82%;will-change:transform}.plate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .plate .tot{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#FFF6D6;color:#14342b;border-radius:20px;padding:14px 22px 16px;text-align:center;white-space:nowrap;font-size:15px;line-height:1.25}.plate .tot b{display:block;font-weight:850;font-size:clamp(34px,4.4vw,68px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
 .plate .tot i{display:flex;justify-content:center;gap:14px;font-style:normal;margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
-@media(max-width:820px){.plate{width:min(100%,46svh)}}
+@media(max-width:820px){.plate{width:min(100%,46svh)}.plate .tot{padding:1.3svh 14px 1.5svh;font-size:12.5px;border-radius:14px}.plate .tot b{font-size:clamp(24px,4.6svh,38px)}.plate .tot i{gap:9px;margin-top:4px}}
 </style>
 <section class="job" id="work-zest" data-p data-k="zest" style="--b:#00785A;--f:#FFF6D6"><div class="pin">
   <div class="t"><h2 class="on"><span>Zest</span><i></i></h2><p class="l">Take a photo of your plate and it estimates what’s on it, scores the meal and keeps your streak going.</p><small>My IIT Delhi project, from May 2026.</small><a class="go" href="https://github.com/AadityaS15/google-iitd">See the code on GitHub</a></div>
@@ -181,7 +184,7 @@
 
 <style>
 #many{height:580vh;background:var(--cream)}
-#many .cap{position:absolute;left:clamp(18px,5vw,80px);bottom:clamp(24px,6vh,64px);background:var(--ink);color:var(--cream);padding:16px 22px 18px;max-width:min(27em,calc(100vw - 36px));font-weight:700;font-size:clamp(19px,2vw,28px);line-height:1.22;letter-spacing:-.02em;transition:opacity .3s,translate .5s cubic-bezier(.2,.7,.1,1)}
+#many .cap{position:absolute;left:clamp(18px,5vw,80px);bottom:clamp(24px,6vh,64px);bottom:calc(100lvh - 100svh + clamp(20px,6svh,64px));background:var(--ink);color:var(--cream);padding:16px 22px 18px;max-width:min(27em,calc(100vw - 36px));font-weight:700;font-size:clamp(19px,2vw,28px);line-height:1.22;letter-spacing:-.02em;transition:opacity .3s,translate .5s cubic-bezier(.2,.7,.1,1)}
 #many .cap.off{opacity:0;translate:0 10px}
 #many .cap a{display:block;font-size:16px;letter-spacing:0;margin-top:8px;width:max-content}
 </style>
