@@ -57,13 +57,15 @@
 #list strong{font-weight:850;font-size:clamp(40px,5.5vw,94px);letter-spacing:-.045em;word-spacing:.06em;line-height:.84;text-transform:uppercase;margin-bottom:-.086em;margin-left:-.045em;font-stretch:78%;white-space:nowrap;transition:font-stretch .5s cubic-bezier(.3,0,.1,1)}
 #list sup{font-size:.24em;vertical-align:2.1em;line-height:0;letter-spacing:0;margin-left:.12em}
 #list em{font-style:normal;font-size:16px;line-height:1.35;padding-bottom:12px}
+/* The lotus grows on the last line: half of it stands there and half hangs */
+#rows{position:relative}#list-lotus{position:absolute;right:clamp(18px,5vw,80px);top:calc(100% - var(--fh)*.043);--lw:clamp(150px,15.5vw,236px);width:var(--lw)}#list-lotus .bloom{display:block;width:100%;translate:0 -50%}#list-lotus .go{position:absolute;right:0;top:calc(var(--lw)*.3);margin:0;white-space:nowrap}
 #list .hang{position:absolute;right:clamp(18px,5vw,80px);top:100%;font:600 var(--hang)/1 var(--hi);margin-top:calc(-1em*var(--hk,.022));white-space:nowrap;pointer-events:none}
 #list img{position:absolute;right:clamp(18px,5vw,80px);bottom:0;width:min(26em,31vw);height:auto;opacity:0;transform:translateY(16%) scale(.94);transition:opacity .25s,transform .6s cubic-bezier(.2,.7,.1,1);pointer-events:none;z-index:2;border-radius:6px 6px 0 0}
 @media(hover:hover) and (min-width:900px){#list a:hover,#list a:focus-visible{z-index:3}#list a:hover strong,#list a:focus-visible strong{font-stretch:108%}#list a:hover img,#list a:focus-visible img{opacity:1;transform:none}#list:hover a:not(:hover){opacity:.25}}
 @media(min-width:900px) and (max-width:1240px){#list a{grid-template-columns:minmax(0,1fr) minmax(0,12em) calc(var(--hang)*5.95)}#list em{font-size:15px}}
 @media(max-width:899px){#list a{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--fh)*.9)}#list em{order:-1;padding:0 0 12px;max-width:30ch}#list strong{font-size:min(11.6vw,92px)}#list img{display:none}#list .hang{font-size:27px;top:0;margin-top:calc(-1em*var(--hk,.022) - var(--fh)*.086)}#work{--fh:27px}#list strong{letter-spacing:-.05em}}
 </style>
-<section id="work"><h2 class="sr">Work</h2><ul id="list"></ul></section>
+<section id="work"><h2 class="sr">Work</h2><div id="rows"><ul id="list"></ul><button class="ask lotus" id="list-lotus" type="button"><span class="bloom" aria-hidden="true"></span><span class="go">Why a lotus?</span></button></div></section>
 
 <style>
 /* The projects share one ground (#ground). It changes colour while one project dissolves and the next comes up, so there's no edge between them. --over is how much of the next one's scroll happens under this one. */
@@ -217,7 +219,7 @@
 #foot p{max-width:none}#foot{align-items:end}
 /* The Konark wheel, read the way it's read there: midnight at the top, anticlockwise, three minutes to a bead. */
 #made{display:flex;align-items:end;gap:16px;line-height:1.45;font-weight:600}#wheel{flex:none;width:clamp(84px,9vw,132px)}#wheel svg{display:block;width:100%;height:auto}#made .go{padding:6px 0}#made .go:before{top:3px}#made .go:after{bottom:4px}
-.tiny{display:flex;align-items:center;gap:10px}#cel{width:34px;height:34px;flex:none;border:1.5px solid;background:url(img/frames.png) 0 0/800% 100%;animation:cel 1.6s steps(1) infinite}@keyframes cel{0.0%{background-position-x:0.000%}12.5%{background-position-x:14.286%}25.0%{background-position-x:28.571%}37.5%{background-position-x:42.857%}50.0%{background-position-x:57.143%}62.5%{background-position-x:71.429%}75.0%{background-position-x:85.714%}87.5%{background-position-x:100.000%}}
+.tiny{display:flex;align-items:center;gap:13px;font-size:16px}#cel{width:48px;height:48px;flex:none;border:1.5px solid;background:url(img/frames.png) 0 0/800% 100%;animation:cel 1.6s steps(1) infinite}@keyframes cel{0.0%{background-position-x:0.000%}12.5%{background-position-x:14.286%}25.0%{background-position-x:28.571%}37.5%{background-position-x:42.857%}50.0%{background-position-x:57.143%}62.5%{background-position-x:71.429%}75.0%{background-position-x:85.714%}87.5%{background-position-x:100.000%}}
 #saath{position:absolute;left:18px;right:18px;text-align:center;max-width:none;opacity:0}@media(max-width:560px){#saath .both{display:none}}
 </style>
 <footer id="contact"><div class="in"><h2>Let’s build something together</h2><p>I work with people, side by side. If you’re making something and it needs a designer who also writes the code, tell me what it is and where it’s stuck.</p>
