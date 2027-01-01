@@ -37,6 +37,20 @@ window.Mark = (() => {
     P2 = P2 || SUN.map(p => new Path2D(p[2])); g.save(); g.translate(x, y); g.scale(R / 100, R / 100); g.beginPath(); if (half) { g.arc(0, 0, 100, half > 0 ? Math.PI : 0, half > 0 ? 0 : Math.PI); g.closePath(); g.clip(); }
     SUN.forEach(([dir, role], i) => { g.save(); if (i) g.globalAlpha = rich; if (dir) g.rotate(turn * dir); g.fillStyle = mix(from[role], to[role], colour); g.fill(P2[i]); g.restore(); if (!i && rich <= 0) return; }); g.restore();
   };
+  // The same sun for phones. Everything that stands still, everything that turns one way and everything that turns the other way are painted once,
+  // onto three pictures, and after that the pictures get turned. Drawing every petal again on every frame is what made phones slow.
+  const kept = new Map();
+  const turnSun = (g, x, y, R, turn, px, full) => {
+    const key = [R, px, full].join(); let b = kept.get(key);
+    if (!b) {
+      P2 = P2 || SUN.map(p => new Path2D(p[2])); const col = full ? FULL : PLAIN, n = Math.ceil(2 * R * px) + 4, k = R * px / 100;
+      const pics = [0, 1, -1].map(dir => { const c = document.createElement('canvas'); c.width = c.height = n; const q = c.getContext('2d'); q.translate(n / 2, n / 2); q.scale(k, k); return { dir, c, q }; });
+      // a plain disc hides whatever was under it, so it also gets rubbed out of the two turning pictures
+      SUN.forEach(([dir, role], i) => { const me = pics.find(p => p.dir === dir); me.q.fillStyle = col[role]; me.q.fill(P2[i]); if (i && !dir && role === 'base') for (const p of pics) if (p.dir) { p.q.globalCompositeOperation = 'destination-out'; p.q.fill(P2[i]); p.q.globalCompositeOperation = 'source-over'; } });
+      b = pics.map(p => [p.dir, p.c, n / px]); if (kept.size > 2) kept.delete(kept.keys().next().value); kept.set(key, b);
+    }
+    for (const [dir, c, w] of b) { g.save(); g.translate(x, y); if (dir) g.rotate(turn * dir); g.drawImage(c, -w / 2, -w / 2, w, w); g.restore(); }
+  };
   const sunSvg = (c = PLAIN, half = 0) => { const k = 'h' + half; return (half ? `<clipPath id="${k}"><path d="${half > 0 ? dome(0, 100) : bowl(0, 100)}"/></clipPath><g clip-path="url(#${k})">` : '<g>') + SUN.map(([, role, d]) => `<path d="${d}" fill="${c[role]}"/>`).join('') + '</g>'; };
 
   // A border, like the edge of a saree: a line to stand on, a row of cut suns, beads
@@ -61,26 +75,27 @@ window.Mark = (() => {
     cb=pick<.5?pal[2]:pick<1.5?pal[4]:pick<2.5?pal[3]:pick<3.5?pal[5]:pick<4.5?pal[7]:pick<5.5?pal[6]:pal[8];
     vec3 fg=mix(ink,cb,gate);vec3 o=mix(cream,fg,m);return mix(o,mix(fg,cream,m),flip);}
   void main(){float u=z/min(r.x,r.y),c=cos(a),n=sin(a);vec2 p=(gl_FragCoord.xy-.5*r)*u;vec3 o=vec3(0.);
-    for(int i=0;i<4;i++){float f=float(i);vec2 j=vec2(mod(f*2.+1.,5.)-2.,f-1.5)*.25*u;vec2 b=p+j;o+=look(mat2(c,-n,n,c)*b,1.1*u);}   // four looks at each pixel, so the cut stays clean while it moves
-    gl_FragColor=vec4(o*.25,1.);}`;
+    for(int i=0;i<LOOKS;i++){float f=float(i);vec2 j=LOOKS>2?vec2(mod(f*2.+1.,5.)-2.,f-1.5)*.25*u:vec2(.25,.25)*(f*2.-1.)*u;vec2 b=p+j;o+=look(mat2(c,-n,n,c)*b,1.1*u);}   // a few looks at each pixel, so the cut stays clean while it moves
+    gl_FragColor=vec4(o/float(LOOKS),1.);}`;
   // Ink and paper first, then the stones set into marble: carnelian, jade, lapis, amber, turquoise, garnet, slate
   const PAL = ['#151412', '#F4F2EB', '#A3452E', '#5C7A62', '#2C4680', '#BC8D43', '#4A8583', '#6E2A33', '#57616A'];
-  const field = canvas => {
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true }); if (!gl) return flat(canvas);
+  const field = (canvas, { light = 0 } = {}) => {
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false }); if (!gl) return flat(canvas);
     const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
-    const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P); gl.useProgram(P);
+    const P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}')); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, `#define LOOKS ${light ? 2 : 4}\n` + FRAG)); gl.linkProgram(P); gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const at = gl.getAttribLocation(P, 'v'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
     const u = {}; for (const n of ['r', 'z', 's', 'wave', 'rings', 'col', 'a', 't', 'flip', 'grow', 'pal']) u[n] = gl.getUniformLocation(P, n);
     gl.uniform3fv(u.pal, PAL.flatMap(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)));
-    return ({ zoom = 2, slide = 1, wave = 0, rings = 1, colour = 0, turn = 0, time = 0, flip = 0, grow = 99 }) => {
-      const d = Math.min(1.75, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    let w = 1, h = 1, last = ''; const draw = ({ zoom = 2, slide = 1, wave = 0, rings = 1, colour = 0, turn = 0, time = 0, flip = 0, grow = 99 }) => {
+      const key = [zoom, slide, wave, rings, colour, turn, wave ? time : 0, flip, grow, w, h].join(); if (key === last) return; last = key;      // nothing moved, so there's nothing to draw
       gl.viewport(0, 0, w, h); gl.uniform2f(u.r, w, h); gl.uniform1f(u.z, zoom); gl.uniform1f(u.s, slide); gl.uniform1f(u.wave, wave); gl.uniform1f(u.rings, rings); gl.uniform1f(u.col, colour); gl.uniform1f(u.a, turn); gl.uniform1f(u.t, time); gl.uniform1f(u.flip, flip); gl.uniform1f(u.grow, grow); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
+    draw.size = () => { const d = Math.min(light ? 1.5 : 1.75, devicePixelRatio || 1); w = Math.round(canvas.clientWidth * d); h = Math.round(canvas.clientHeight * d); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } last = ''; }; draw.size(); return draw;
   };
   // The same field without a graphics card
-  const flat = canvas => ({ zoom = 2, slide = 1, wave = 0, rings = 1, time = 0, grow = 99 }) => {
+  const flat = canvas => { const draw = ({ zoom = 2, slide = 1, wave = 0, rings = 1, time = 0, grow = 99 }) => {
     const g = canvas.getContext('2d'), w = canvas.width = canvas.clientWidth, h = canvas.height = canvas.clientHeight, c = Math.min(w, h) / zoom; g.fillStyle = CREAM; g.fillRect(0, 0, w, h); g.translate(w / 2, h / 2);
     for (let y = -Math.ceil(h / c / 2) - 1; y <= h / c / 2 + 1; y++) for (const up of [1, 0]) { const go = (slide * .25 + wave * .5 * Math.sin(-y * .9 + time)) * (up ? 1 : -1), W = Math.ceil(w / c / 2) + 2; for (let x = -W; x <= W; x++) for (let k = Math.round(rings), q = Math.min(1, Math.max(0, (grow - Math.hypot(x, y)) / 2.4)), e = x || y ? q * q * (3 - 2 * q) : 1; k > 0 && e > .01; k--) { g.fillStyle = (Math.round(rings) - k) % 2 ? CREAM : INK; g.beginPath(); g.arc((x + go * e) * c, y * c, e * c / 2 * k / Math.round(rings), up ? Math.PI : 0, up ? 0 : Math.PI); g.fill(); } }
-  };
-  return { INK, CREAM, PAL, PLAIN, FULL, path, dome, bowl, svg, logo, sun, sunSvg, edge, field };
+  }; draw.size = () => { }; return draw; };
+  return { INK, CREAM, PAL, PLAIN, FULL, path, dome, bowl, svg, logo, sun, turnSun, sunSvg, edge, field };
 })();
