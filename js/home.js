@@ -122,9 +122,11 @@ const clock = () => { const now = new Date(), ist = new Date(+now + 198e5), noon
 clock(); setInterval(clock, 20000);
 
 // One ground under all the projects. Each seam is [what's leaving, what's arriving]. Colours are mixed in OKLab, so red goes to amber through orange and not through mud.
-// Each project page ends on the lotus. At night it's shut, and it opens if somebody points at it.
-const blooms = [...document.querySelectorAll('.lotus')].map(e => { const q = { e, at: -1, over: 0, run: 0 }, draw = o => { if (Math.abs(o - q.at) < .002) return; q.at = o; e.firstElementChild.innerHTML = Su.lotus(o, { ink: 'currentColor' }); }; q.rest = () => draw(light);
+// There's one on the last line of the contents, growing out of that line, and each project page ends on one. At night it's shut, and it opens if somebody points at it.
+const blooms = [...document.querySelectorAll('.lotus')].map(e => { const q = { e, at: -1, over: 0, run: 0 }, draw = o => { if (Math.abs(o - q.at) < .002) return; q.at = o; const own = e.id === 'list-lotus'; e.firstElementChild.innerHTML = Su.lotus(o, { ink: 'currentColor', line: own ? parseFloat(getComputedStyle($('list').querySelector('a')).borderBottomWidth) / e.clientWidth * 316 : 0 }); }; q.rest = () => draw(light);
   const go = () => { cancelAnimationFrame(q.run); const from = q.at, to = q.over ? 1 : light, t0 = performance.now(), tick = t => { const k = calm ? 1 : C((t - t0) / 1100); draw(mixN(from, to, soft(k))); if (k < 1) q.run = requestAnimationFrame(tick); }; q.run = requestAnimationFrame(tick); };
+  // it opens once when it comes into view, and then goes back to what the real sun is doing
+  if (!calm) new IntersectionObserver(([x], o) => { if (!x.isIntersecting) return; o.disconnect(); q.over = 1; go(); setTimeout(() => { q.over = 0; go(); }, 2600); }, { threshold: .9 }).observe(e);
   e.onpointerenter = () => { q.over = 1; go(); }; e.onpointerleave = () => { q.over = 0; go(); }; return q; });
 // The stories. Press an object and it grows into its own page, with what it is and why it's here.
 { const box = $('story'), thing = $('story-thing'), day = () => { const t = new Date(Date.now() + 198e5), start = Math.floor(t / 864e5) * 864e5 - 198e5; return { start, min: (Date.now() - start) / 6e4, wd: t.getUTCDay(), up: sunAt(start + 432e5, 1), down: sunAt(start + 432e5, 0) }; };
@@ -144,21 +146,22 @@ const blooms = [...document.querySelectorAll('.lotus')].map(e => { const q = { e
   const shut = () => { if (moving || !box.open) return; move(thing, src, () => box.close()); };
   $('story-x').onclick = shut; box.addEventListener('cancel', e => { e.preventDefault(); shut(); });
   $('made').onclick = () => open('wheel', $('wheel')); $('ask-horses').onclick = () => open('horses', $('horses')); document.querySelectorAll('.lotus').forEach(e => e.onclick = () => open('lotus', e.firstElementChild)); }
-const jobs = [...document.querySelectorAll('.job')], other = $('other'), list = $('list'), bar = $('bar'), ground = $('ground'), theme = document.querySelector('meta[name=theme-color]');
+const jobs = [...document.querySelectorAll('.job')], other = $('other'), list = $('rows'), bar = $('bar'), ground = $('ground'), theme = document.querySelector('meta[name=theme-color]');
 const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, gam = c => Math.round(255 * C(c <= .0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - .055));
 const toLab = h => { const [r, v, b] = [1, 3, 5].map(i => lin(parseInt(h.slice(i, i + 2), 16) / 255)), l = Math.cbrt(.4122214708 * r + .5363325363 * v + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * v + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * v + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
 const toPx = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [gam(4.0767416621 * l - 3.3077115913 * m + .2309699292 * s), gam(-1.2684380046 * l + 2.6097574011 * m - .3413193965 * s), gam(-.0041960863 * l - .7034186147 * m + 1.707614701 * s)]; };
 const soil = ground.getContext('2d'), rows = soil.createImageData(1, 64);
 const own = (e, k) => e.style.getPropertyValue(k).trim(), stops = [{ b: M.CREAM, f: M.INK }, ...jobs.map(e => ({ b: own(e, '--b'), f: own(e, '--f') })), { b: M.CREAM, f: M.INK }].map(q => ({ ...q, lab: toLab(q.b) })), into = [...jobs, other];
 let painted = '', here = 0; const topOf = e => C(1 - (T(e) - y) / H);
-// The next colour comes up from the bottom of the screen like first light, so the lower edge is always a little ahead of the top
+// The next colour comes up with the next project, and the edge between them is soft: you can see one page follow another, but there's no hard line. EDGE is how much of the screen the soft part takes.
+const EDGE = .34;
 const paint = () => {
-  let i = 0, s = 0; into.forEach((e, k) => { const v = topOf(e); if (v > 0) { i = k; s = v; } }); const t = S(s, i ? .08 : .3, i ? .84 : .95), A0 = stops[i].lab, B0 = stops[i + 1].lab, at = v => soft(C(t * 1.5 - .5 * v)), key = i + ':' + t.toFixed(4);
+  let i = 0, s = 0; into.forEach((e, k) => { const v = topOf(e); if (v > 0) { i = k; s = v; } }); const A0 = stops[i].lab, B0 = stops[i + 1].lab, at = v => { const x = C((s * (1 + EDGE) - v) / EDGE); return x * x * (3 - 2 * x); }, key = i + ':' + s.toFixed(4);
   here = at(.9) > .5 ? i + 1 : i; if (key === painted) return; painted = key;
   for (let r = 0; r < 64; r++) { const k = at(1 - r / 63), c = toPx(A0.map((a, j) => mixN(a, B0[j], k))); rows.data.set([c[0], c[1], c[2], 255], r * 4); } soil.putImageData(rows, 0, 0);
 };
-// How much of a project shows: it comes up over the second half of its own seam and dissolves, still pinned, over the first half of the next one
-const shown = (e, k) => { const a = topOf(e), b = topOf(into[k + 1]), o = soft(S(a, .5, .94)) * (1 - soft(S(b, .02, .46))), pin = e.firstElementChild; if (fresh(e, o + b)) { pin.style.opacity = o; pin.style.visibility = o < .004 ? 'hidden' : ''; pin.style.transform = calm || b <= 0 ? '' : `translateY(${-b * H * .07}px)`; e.classList.toggle('away', o < .35); } return S(a, .46, 1); };
+// How much of a project shows. It fades in as it comes up, and it's nearly gone by the time the next one's edge reaches it
+const shown = (e, k) => { const a = topOf(e), b = topOf(into[k + 1]), o = soft(S(a, .3, .74)) * (1 - soft(S(b, .14, .56))), pin = e.firstElementChild; if (fresh(e, o + b)) { pin.style.opacity = o; pin.style.visibility = o < .004 ? 'hidden' : ''; pin.style.transform = calm || b <= 0 ? '' : `translateY(${-b * H * .05}px)`; e.classList.toggle('away', o < .35); } return S(a, .34, .94); };
 const runs = e => { const k = jobs.indexOf(e); return Math.max(1, T(into[k + 1]) - H - T(e)); };   // how far you scroll while a project is alone on the screen
 let barUp = 1, barGoal = 1, barY = 0, tint = ''; const dark = [$('top'), $('writing')], tabs = [...bar.querySelectorAll('nav a')].map(a => [a, $(a.hash.slice(1))]);
 function step(ms) {
@@ -166,7 +169,7 @@ function step(ms) {
     if (job >= 0) { const near = shown(s, job), t = s.querySelector('h2'); if (fresh(t, near)) { if (!phone) t.style.setProperty('--w', calm ? 100 : 66 + 34 * E(near)); t.style.setProperty('--ln', calm ? 1 : IO(S(near, .2, 1))); } }
     const k = s.dataset.k, v = calm && job >= 0 ? Math.max(p, .8) : p; if (job < 0 || k === 'plus' || fresh(k, v)) act[k](v, s, ms); }
   { const gone = H - (T($('writing')) - y); if (!calm && gone > -H * .2 && gone < H * 2.4) { const d = S(gone, 0, H * 1.7) * W * .3, v = $('horses'); if (fresh(v, d)) v.style.transform = `translateX(${d}px)`; if (fresh('wheel', d)) v.querySelector('.roll-on').style.transform = `rotate(${d / (horsesW / 456 * 34)}rad)`; } }   // they pull as you scroll, and the wheel turns exactly as far as it rolls
-  paint(); { const a = 1 - soft(S(topOf(jobs[0]), .34, .74)), b = soft(S(topOf(other), .34, .8)); if (fresh(list, a)) list.style.opacity = a; if (fresh(other, b)) other.style.opacity = b; }
+  paint(); { const a = 1 - soft(S(topOf(jobs[0]), .5, .9)), b = soft(S(topOf(other), .22, .6)); if (fresh(list, a)) list.style.opacity = a; if (fresh(other, b)) other.style.opacity = b; }
   const over = dark.some(e => T(e) - y <= 30 && T(e) + HT(e) - y > 30), c = over ? M.CREAM : stops[here].f, g = over ? M.INK : stops[here].b, j = !over && here > 0 && here <= jobs.length; if (c + g !== tint) { tint = c + g; bar.style.color = c; theme.content = g; }
   let on = null; for (const t of tabs) if (T(t[1]) - y <= H * .5) on = t[0]; if (fresh('tab', on)) for (const [a] of tabs) a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
   if (Math.abs(y - barY) > 8) { barGoal = y < barY ? 1 : 0; barY = y; } if (j) barGoal = 1; barUp += (barGoal - barUp) * (1 - Math.exp(-dt / 75)); if (Math.abs(barGoal - barUp) < .02) barUp = barGoal; const f = $('many'), o = (y > tall - full - 4 ? 1 : barUp) * S(y, H * 1.95, H * 2.1) * (1 - S(y, T(f) + H * 1, T(f) + H * 1.3) * (1 - S(y, T(f) + HT(f) - H * .4, T(f) + HT(f) - H * .1))); if (fresh(bar, o)) { bar.style.opacity = o; bar.style.visibility = o < .02 ? 'hidden' : 'visible'; }
@@ -187,6 +190,6 @@ const travel = () => { if (!calm && document.startViewTransition && !document.hi
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (a.hash !== location.hash) history.pushState(null, '', a.hash); travel(); });
 // A phone fires resize whenever its address bar slides in or out. The page only rebuilds if its own size changed.
 const again = () => { const w = document.documentElement.clientWidth, h = document.querySelector('.job .pin').clientHeight; if (w !== W || h !== H || $('home').hidden) size(); };
-const go = () => { heads(); size(); new ResizeObserver(measure).observe($('home')); addEventListener('resize', again); addEventListener('hashchange', travel); if (location.hash) view(); requestAnimationFrame(frame); };
+const go = () => { heads(); size(); blooms.forEach(q => q.e.id === 'list-lotus' && q.rest()); new ResizeObserver(measure).observe($('home')); addEventListener('resize', again); addEventListener('hashchange', travel); if (location.hash) view(); requestAnimationFrame(frame); };
 Promise.race([Promise.all([document.fonts.load('850 50px Archivo'), document.fonts.load('600 50px "Anek Devanagari"', 'आ'), document.fonts.load('600 50px "Anek Gurmukhi"', 'ਸ')]), new Promise(r => setTimeout(r, 2500))]).then(go);
 }

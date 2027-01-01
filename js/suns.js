@@ -39,13 +39,13 @@ window.Suns = (() => {
   };
 
   // The lotus from the stone railings round the early stupas, cut and slid like the mark. It opens as the sun comes up in Delhi and shuts after it goes down.
-  let uid = 0; const lotus = (o, { ink = INK, ground = '#E3B7B0', size = 520, a = '#8E2F3C', b = '#F7E9DC', c = '#C9566B' } = {}) => {
+  let uid = 0; const lotus = (o, { ink = INK, ground = '#E3B7B0', size = 520, a = '#8E2F3C', b = '#F7E9DC', c = '#C9566B', line = 0 } = {}) => {
     uid++; const half = up => { const s = up ? 1 : -1, shut = 1 - o, H = Math.PI / 2;
       // petals lie on each other from the outside in; when it shuts they get broader against each other and the outer ones get shorter, so it makes a bud
       const fan = (n, r0, r1, w, spread, col, line) => Array.from({ length: n }, (_, i) => i / (n - 1) * 2 - 1).sort((x, y) => Math.abs(y) - Math.abs(x)).map(t => { const an = -H + t * spread, R = r1 * (1 - shut * .42 * Math.abs(t) ** 1.6), h = w * (1 + shut * .55); return `<path d="${leaf(an, r0, R, h, .8)}" fill="${col}" stroke="${line}" stroke-width="1" stroke-linejoin="round"/><path d="${leaf(an, r0 + (R - r0) * .2, r0 + (R - r0) * .86, h * .55, .8)}" fill="none" stroke="${line}" stroke-width=".55"/><path d="M${pt(r0 + (R - r0) * .3, an)}L${pt(r0 + (R - r0) * .74, an)}" stroke="${line}" stroke-width=".7" stroke-linecap="round"/>`; }).join('');
       const k = .2 + .8 * o;
-      return `<g transform="translate(${s * 50} ${-s * 1.6}) scale(1 ${s})"><clipPath id="lo${uid}-${up}"><path d="M-120 -130H120V0H-120Z"/></clipPath><g clip-path="url(#lo${uid}-${up})">${fan(11, 10, 100, .165, H * k, b, a)}${fan(10, 10, 84 + 8 * shut, .178, H * .9 * k, c, b)}${fan(9, 10, 66 + 20 * shut, .21, H * k, b, a)}${fan(6, 8, 45 + 30 * shut, .29, H * .83 * k, c, b)}<path d="${Mark.dome(0, 18)}" fill="${a}"/><path d="${Mark.dome(0, 15.2)}" fill="none" stroke="${b}" stroke-width=".7"/>${[[0, -3.6], [-5.200, -3.6], [5.200, -3.6], [-2.700, -8.200], [2.700, -8.200], [-10.300, -3.400], [10.300, -3.400], [-7.700, -8], [7.700, -8], [0, -12.300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="${b}"/>`).join('')}</g></g>`; };
-    return `<svg viewBox="-158 -106 316 212" width="${size}" style="max-width:100%;height:auto" aria-hidden="true">${half(1)}${half(0)}<path d="M-158 -1.6h316v3.2h-316z" fill="${ink}"/></svg>`;
+      return `<g transform="translate(${s * 50} ${-s * (line / 2 || 1.6)}) scale(1 ${s})"><clipPath id="lo${uid}-${up}"><path d="M-120 -130H120V0H-120Z"/></clipPath><g clip-path="url(#lo${uid}-${up})">${fan(11, 10, 100, .165, H * k, b, a)}${fan(10, 10, 84 + 8 * shut, .178, H * .9 * k, c, b)}${fan(9, 10, 66 + 20 * shut, .21, H * k, b, a)}${fan(6, 8, 45 + 30 * shut, .29, H * .83 * k, c, b)}<path d="${Mark.dome(0, 18)}" fill="${a}"/><path d="${Mark.dome(0, 15.2)}" fill="none" stroke="${b}" stroke-width=".7"/>${[[0, -3.6], [-5.200, -3.6], [5.200, -3.6], [-2.700, -8.200], [2.700, -8.200], [-10.300, -3.400], [10.300, -3.400], [-7.700, -8], [7.700, -8], [0, -12.300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="${b}"/>`).join('')}</g></g>`; };
+    return `<svg viewBox="-158 -106 316 212" width="${size}" style="max-width:100%;height:auto" aria-hidden="true">${half(1)}${half(0)}${line ? '' : `<path d="M-158 -1.6h316v3.2h-316z" fill="${ink}"/>`}</svg>`;
   };
 
   return { konark, horses, DAYS, lotus };
