@@ -25,7 +25,7 @@ window.Suns = (() => {
 
   // Seven horses pull the sun, and there are seven days. Today's is the one in colour. Sunday is Ravivar, the sun's own day, so it leads.
   const DAYS = ['Ravivar', 'Somvar', 'Mangalvar', 'Budhvar', 'Guruvar', 'Shukravar', 'Shanivar'];
-  const horses = (day, { ink = CREAM, ground = INK, now = '#D9653F', width = 760 } = {}) => {
+  const horses = (day, { ink = CREAM, ground = INK, now = '#D9653F', width = 760, names = 0 } = {}) => {
     const body = 'M0 100C1 84 2 68 8 55C14 40 24 27 36 19L39.5 6.5L45 17.5C52 22 57.5 31 61.5 41.5C64.5 45 67.5 48.5 66.8 53C66 57.5 61.5 59 57.5 57.5C52.5 54.5 48 53.5 43.5 53.6C40.5 58 39.5 63 41.5 69C45 79 44 91 38 100Z';
     const mane = Array.from({ length: 8 }, (_, i) => { const t = i / 7, x = 33 - 27.5 * t ** .8, y = 20 + 41 * t ** 1.15; return [x, y]; });
     const one = (i, c, line) => `<g transform="translate(${i * 48} 0)"><path d="${body}" fill="${c}" stroke="${ground}" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"/>` +
@@ -35,7 +35,7 @@ window.Suns = (() => {
     // the wheel they pull, on the same line
     const wheel = `<g transform="translate(-62 66) scale(.34)"><g class="roll-on">${D(100, ink)}${O(88, 3, ground)}${P(around(8, a => leaf(a, 18, 84, .2, .5)), ground)}${P(beads(40, 94, 1.9), ground)}${D(20, ground)}${P(petals(8, 3, 17, .44), ink)}</g></g>`;
     const order = [0, 1, 2, 3, 4, 5, 6];   // Sunday is in front, and each nose crosses the neck ahead of it
-    return `<svg viewBox="-98 4 456 96" width="${width}" aria-hidden="true">${wheel}<path d="M-28 62C0 60 20 66 300 66" fill="none" stroke="${ink}" stroke-width="1.6"/>${order.map(d => one(6 - d, d === day ? now : ink, ground)).join('')}</svg>`;
+    return `<svg viewBox="-98 4 456 ${names ? 122 : 96}" width="${width}" aria-hidden="true">${wheel}<path d="M-28 62C0 60 20 66 300 66" fill="none" stroke="${ink}" stroke-width="1.6"/>${order.map(d => one(6 - d, d === day ? now : ink, ground)).join('')}${names ? `<path d="M-98 100h456v3.4h-456z" fill="${ink}"/>` + DAYS.map((d, i) => `<text x="${(6 - i) * 48 + 20}" y="118" text-anchor="middle" font-family="Archivo,sans-serif" font-size="12" font-weight="${i === day ? 850 : 500}" fill="${i === day ? now : ink}">${d.replace('var', '')}</text>`).join('') : ''}</svg>`;
   };
 
   // The lotus from the stone railings round the early stupas, cut and slid like the mark. It opens as the sun comes up in Delhi and shuts after it goes down.
