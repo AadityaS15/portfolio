@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aaditya Sabharwal</title>
+<meta name="description" content="Aaditya Sabharwal designs things and builds them. Jamphy, Akshayguna, EduCRM, Cheriyal Studio, Unacademy Plus and Zest.">
+<meta property="og:title" content="Aaditya Sabharwal">
+<meta property="og:description" content="I design things. Then I build them.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F4F2EB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Anek+Devanagari:wdth,wght@75..125,400..800&family=Anek+Gurmukhi:wdth,wght@75..125,400..800&family=Anek+Telugu:wdth,wght@75..125,300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital@1&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-80 -80 160 160%22%3E%3Crect x=%22-80%22 y=%22-80%22 width=%22160%22 height=%22160%22 rx=%2234%22 fill=%22%23F4F2EB%22/%3E%3Cpath d=%22M-75 3A50 50 0 0 0 25 3ZM-25 -3A50 50 0 0 1 75 -3Z%22 fill=%22%23151412%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div id="bar"><a href="#top" aria-label="Aaditya Sabharwal, back to the start" id="bar-mark"></a><nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></div>
+<div id="home">
+<div id="ground" aria-hidden="true"></div>
+
+<style>
+/* The opening: a sun, a line, a name. Then the page opens along the line. */
+#top{height:400vh;background:var(--cream)}
+#tun,#field{position:absolute;inset:0;width:100%;height:100%}
+.half{position:absolute;left:0;right:0;background:var(--cream);color:var(--ink);will-change:transform}
+.half.up{top:0;height:var(--L);overflow:hidden}.half.dn{top:var(--L);bottom:0}
+.pool{position:absolute;left:0;right:0;height:var(--R);overflow:hidden}.up .pool{bottom:0}.dn .pool{top:0}.pool canvas{position:absolute;left:0;top:0;width:calc(2*var(--R));height:var(--R)}
+.half .run{position:absolute;top:0;height:var(--th);background:currentColor;transform-origin:0 0}
+.lat{position:absolute;bottom:0;left:0;font-weight:850;letter-spacing:-.04em;word-spacing:.06em;line-height:.84;text-transform:uppercase;white-space:nowrap;margin-bottom:-.086em}
+.w{position:absolute;left:0;top:0;font-weight:600;font-style:normal;line-height:1;white-space:nowrap;color:var(--ink)}
+.w.arch{color:var(--cream);-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill}
+.door{position:absolute;left:50%;top:50%;display:grid;place-items:center;text-align:center;will-change:transform}
+.door>b{font:600 min(12vw,23svh)/1 var(--hi);white-space:nowrap}.door .dict{margin-top:-.1em}
+.hint{position:absolute;left:50%;bottom:20px;translate:-50% 0;color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+.hello{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(18px,7vw,110px);opacity:0}
+.hello p{font-size:clamp(38px,8.4vw,136px);line-height:.94;font-weight:850;letter-spacing:-.045em;word-spacing:.07em;max-width:13ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<header id="top" data-p data-k="open"><div class="pin">
+  <canvas id="tun" aria-hidden="true"></canvas>
+  <div class="door" id="door"><b lang="hi">आदित्य</b><span class="dict"><b>Aaditya</b> <span class="ipa">/ɑː.d̪ɪt̪.jə/</span> <i>noun</i> &nbsp;the sun</span></div>
+  <div class="hello" id="hello"><p>I design things. Then I build them.</p></div>
+  <h1 class="sr">Aaditya Sabharwal</h1>
+  <div id="name" aria-hidden="true"></div>
+  <div class="hint" id="hint">Scroll</div>
+</div></header>
+
+<style>
+/* The list. Every name stands on a line, and where the word is a Hindi word, it hangs there too. */
+#work{--fh:clamp(38px,5.6vw,92px);color:var(--ink);padding:clamp(60px,11vh,120px) 0 calc(var(--fh)*.8 + clamp(50px,9vh,100px))}
+#list{list-style:none;margin:0;padding:0}
+#list a{display:grid;--hang:calc(var(--fh)*.76);grid-template-columns:minmax(0,1fr) minmax(0,17em) calc(var(--hang)*5.95);align-items:end;gap:0 clamp(18px,3vw,50px);position:relative;text-decoration:none;padding:calc(var(--fh)*.5) clamp(18px,5vw,80px) 0;border-bottom:calc(var(--fh)*.086) solid;transition:opacity .3s}
+#list strong{font-weight:850;font-size:clamp(40px,5.5vw,94px);letter-spacing:-.045em;word-spacing:.06em;line-height:.84;text-transform:uppercase;margin-bottom:-.086em;margin-left:-.045em;font-stretch:78%;white-space:nowrap;transition:font-stretch .5s cubic-bezier(.3,0,.1,1)}
+#list sup{font-size:.24em;vertical-align:2.1em;line-height:0;letter-spacing:0;margin-left:.12em}
+#list em{font-style:normal;font-size:16px;line-height:1.35;padding-bottom:12px}
+#list .hang{position:absolute;right:clamp(18px,5vw,80px);top:100%;font:600 var(--hang)/1 var(--hi);margin-top:calc(-1em*var(--hk,.022));white-space:nowrap;pointer-events:none}
+#list img{position:absolute;right:clamp(18px,5vw,80px);bottom:0;width:min(26em,31vw);height:auto;opacity:0;transform:translateY(16%) scale(.94);transition:opacity .25s,transform .6s cubic-bezier(.2,.7,.1,1);pointer-events:none;z-index:2;border-radius:6px 6px 0 0}
+@media(hover:hover) and (min-width:900px){#list a:hover,#list a:focus-visible{z-index:3}#list a:hover strong,#list a:focus-visible strong{font-stretch:108%}#list a:hover img,#list a:focus-visible img{opacity:1;transform:none}#list:hover a:not(:hover){opacity:.25}}
+@media(min-width:900px) and (max-width:1240px){#list a{grid-template-columns:minmax(0,1fr) minmax(0,12em) calc(var(--hang)*5.95)}#list em{font-size:15px}}
+@media(max-width:899px){#list a{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--fh)*.9)}#list em{order:-1;padding:0 0 12px;max-width:30ch}#list strong{font-size:min(11.6vw,92px)}#list img{display:none}#list .hang{font-size:27px;top:0;margin-top:calc(-1em*var(--hk,.022) - var(--fh)*.086)}#work{--fh:27px}#list strong{letter-spacing:-.05em}}
+</style>
+<section id="work"><h2 class="sr">Work</h2><ul id="list"></ul></section>
+
+<style>
+/* The projects share one ground (#ground). It changes colour while one project dissolves and the next comes up, so there's no edge between them. --over is how much of the next one's scroll happens under this one. */
+#ground{position:fixed;inset:0;z-index:-1;background:var(--cream)}
+.job{--over:45vh;height:calc(185vh + var(--over));color:var(--f);pointer-events:none}
+.job~.job,.job~#other{margin-top:calc(-1*var(--over))}
+.job .pin>*{pointer-events:auto}.job.away .pin>*{pointer-events:none}
+.job .pin{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,5vw,84px);align-items:center;padding:clamp(58px,8vh,76px) clamp(18px,5vw,80px) clamp(18px,4vh,48px)}
+.job h2.on{--pad:clamp(18px,5vw,80px);font-size:clamp(46px,7.2vw,122px);position:relative;line-height:.84;margin-left:-.045em}.job h2.on.long{font-size:clamp(40px,5.3vw,92px)}
+.job h2.on>span{display:block;margin-bottom:-.086em}.job h2 sup{font-size:.22em;letter-spacing:0;vertical-align:2.35em;line-height:0;margin-left:.15em}
+.job h2.on>i{position:absolute;left:calc(-1*var(--pad));top:100%;height:max(3px,.055em);width:calc(var(--pad) + 40vw);background:currentColor;transform:scaleX(var(--ln,1));transform-origin:0 0}
+.job .t{display:grid;gap:clamp(14px,2.6vh,28px);justify-items:start}
+.job .l{font-size:clamp(19px,1.8vw,27px);line-height:1.32}
+.job small{font-size:15px;line-height:1.45;max-width:46ch;opacity:.9}
+.v{position:relative;aspect-ratio:1200/690;overflow:hidden;border-radius:6px}.v>img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.job .pin{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px}.job h2.on{font-size:clamp(40px,13.6vw,98px)}.job h2.on.long{font-size:clamp(36px,11vw,84px)}.job h2.on>i{width:100vw}}
+.night::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) 64%,transparent 0,transparent calc(var(--r,8)*1%),#04060f calc(var(--r,8)*1% + 16%));opacity:.94}.num{font-weight:850;font-size:clamp(40px,5vw,84px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+</style>
+<main>
+<section class="job" id="work-jamphy" data-p data-k="lamp" style="--b:#0a1026;--f:#f1f3ff"><div class="pin">
+  <div class="t"><h2 class="on"><span>Jamphy</span><i></i></h2><p class="l">An interactive preparation platform for IIT JAM Physics, and the best one in the market.</p><div><span class="num">720</span> <small style="margin-left:6px">questions from 2015 to 2026, with timed mock tests.</small></div><a class="go" href="https://jamphy.com">Open jamphy.com</a></div>
+  <div class="v night" id="night"><img src="img/jam.jpg" alt="Jamphy home page: students studying at night beside a telescope"></div>
+</div></section>
+
+<style>
+/* A sliding window in a pocket. The frames are cut and mitred by the same engine that makes the house numbers, and the glass really bends what's behind it. */
+.win{position:relative;aspect-ratio:1200/690;container-type:inline-size;background:#060906;border-radius:3px}
+.win .hole{position:absolute;inset:3.9% 2.25%;overflow:hidden;background:#c9bfb0}
+.win .hole>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.sash{position:absolute;top:0;bottom:0;width:51.2%;will-change:transform}.sash.a{left:0}.sash.b{right:0}
+.sash canvas,.sash svg{position:absolute;inset:0;width:100%;height:100%}
+.sash::before{content:"";position:absolute;inset:0;box-shadow:0 0 34px 6px #0007}
+.win>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fit{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:15px;align-items:center}
+.fit div{display:flex;gap:7px;align-items:center}.fit span{margin-right:3px}
+.fit button{width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px #fff3}
+.fit button.g{width:auto;border-radius:22px;padding:0 15px;background:#ffffff17;color:inherit;font:600 15px Archivo,sans-serif}
+.fit button[aria-pressed=true]{outline:2px solid #eef3ea;outline-offset:3px}
+@media(max-width:820px){.fit{margin-top:12px;gap:10px 16px}.fit span{display:none}}
+</style>
+<section class="job" id="work-akshayguna" data-p data-k="win" style="--b:#0c110d;--f:#eef3ea"><div class="pin">
+  <div class="t"><h2 class="on long"><span>Akshayguna<sup>™</sup></span><i></i></h2><p class="l">My family’s interiors business in Delhi. I gave it a brand identity and a website where you can see your door before it’s made.</p><small>It has helped bring in more sales. Notable clients include One8 Select.</small><a class="go" href="https://akshayguna.in">Open akshayguna.in</a></div>
+  <div><div class="win" id="win" role="img" aria-label="A sliding window of fluted glass opens to show the Akshayguna website, where you choose the glass and the frame of your door"><div class="hole"><img src="img/akshayguna.jpg" alt=""><div class="sash a"><canvas></canvas><svg></svg></div><div class="sash b"><canvas></canvas><svg></svg></div></div><svg id="win-frame"></svg></div>
+  <div class="fit"><div id="win-fin" role="group" aria-label="Frame"><span>Frame</span></div><div id="win-glass" role="group" aria-label="Glass"><span>Glass</span></div></div></div>
+</div></section>
+
+
+<style>.gate{transition:background .45s,border-color .45s;display:grid;place-items:center;background:#fff;border:2px solid #0f6b5f;aspect-ratio:1200/690;border-radius:14px;padding:18px;text-align:center;gap:14px;align-content:center}.gate b{font-weight:850;font-size:clamp(46px,8vw,124px);letter-spacing:-.05em;line-height:.9;color:#0b7a55;transition:color .45s}.gate.no{border-color:#b3261e;background:#fff5f3}.gate.no b{color:#b3261e}.gate p{font-size:clamp(15px,1.3vw,19px)}.sw{display:flex;gap:6px;background:#ecebdf;border-radius:12px;padding:6px}.sw button{font:700 16px Archivo,sans-serif;border:0;background:none;color:inherit;min-height:44px;padding:0 16px;border-radius:8px;cursor:pointer}.sw button[aria-pressed=true]{background:#151412;color:#F4F2EB}</style>
+<section class="job" id="work-educrm" data-p data-k="gate" style="--b:#F4F2EB;--f:#151412"><div class="pin">
+  <div class="t"><h2 class="on"><span>EduCRM</span><i></i></h2><p class="l">An admissions CRM for coaching institutes. Student lists stay inside the office.</p><small>A working demo.</small><a class="go" href="https://educrm-one.vercel.app/security-lab">Test it in the Security Lab</a></div>
+  <div class="gate" id="gate"><div class="sw"><button aria-pressed="true" id="in">In the office</button><button aria-pressed="false" id="out">Outside</button></div><b id="say" aria-live="polite">Allowed</b><p id="why">Office network and a known computer. The list opens.</p></div>
+</div></section>
+
+<style>.roll{position:relative;padding:20px 0}.roll .v{border-radius:0;clip-path:inset(calc((1 - var(--o,1))*48%) 0);background:#fff}.rod{position:absolute;left:-14px;right:-14px;height:30px;border-radius:15px;background:linear-gradient(#5b2a10,#c98a4b 30%,#8a4d22 60%,#3d1a09);box-shadow:0 8px 18px #0006;top:calc(50% - 15px);translate:0 calc(var(--d)*var(--o,1)*var(--h,0px))}</style>
+<section class="job" id="work-cheriyal" data-p data-k="roll" style="--b:#8a0303;--f:#fff3d2"><div class="pin">
+  <div class="t"><h2 class="on"><span>Cheriyal Studio</span><i></i></h2><p class="l">An old scroll painter answers a question in his own voice, and someone far away learns to paint from it.</p><small>Two phones, one for each of them. His speaks Telugu and never needs him to read.</small><a class="go" href="#cheriyal-studio">Try both phones</a></div>
+  <div class="roll" id="roll"><div class="v"><svg id="cloth" viewBox="0 0 1200 690" style="display:block;width:100%;height:100%" role="img" aria-label="A painted cloth of seven flowered borders. Each border is one recording."></svg></div><i class="rod" style="--d:-1"></i><i class="rod" style="--d:1"></i></div>
+</div></section>
+
+
+
+
+
+
+
+<style>
+.plus{display:grid;gap:14px}.plus svg{display:block;width:100%;height:auto;max-height:52svh}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.6vw,9px)}
+.ten button{aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;position:relative;border-radius:50%;max-height:56px}
+.ten button::before{content:"";position:absolute;inset:8%;border-radius:50%;border:3px solid #151412;transition:background .25s}.ten button[data-on=true]::before{background:#151412}
+.plus p{font-size:16px;max-width:none}
+@media(max-width:820px){.plus{gap:10px}.plus svg{max-height:25svh}.plus p{font-size:15px;line-height:1.35}#work-unacademy .pin{gap:12px}#work-unacademy .t{gap:11px}}
+</style>
+<section class="job" id="work-unacademy" data-p data-k="plus" style="--b:#E0A93F;--f:#151412"><div class="pin">
+  <div class="t"><h2 class="on long"><span>Unacademy Plus</span><i></i></h2><p class="l">How do you sell a ₹3,999 exam course when one student from ads costs ₹2,350? You make sure most of them don’t come from ads.</p><small>From a case competition held for Unacademy at my college, IIM Bangalore, in December 2026.</small><a class="go" href="#unacademy-plus">Read the case</a></div>
+  <div class="plus"><svg id="plus-sun" viewBox="0 0 640 440" role="img" aria-label="Profit stands on the line and loss hangs from it"></svg><div class="ten" id="plus-ten" role="group" aria-label="How many of every ten students come without ads"></div><p id="plus-say"></p></div>
+</div></section>
+
+
+<style>
+.plate{position:relative;aspect-ratio:1;width:min(100%,70svh);margin:auto}.plate img{position:absolute;inset:9%;width:82%;height:82%;will-change:transform}.plate svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plate .tot{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#FFF6D6;color:#14342b;border-radius:20px;padding:14px 22px 16px;text-align:center;white-space:nowrap;font-size:15px;line-height:1.25}.plate .tot b{display:block;font-weight:850;font-size:clamp(34px,4.4vw,68px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.plate .tot i{display:flex;justify-content:center;gap:14px;font-style:normal;margin-top:8px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.plate{width:min(100%,46svh)}}
+</style>
+<section class="job" id="work-zest" data-p data-k="zest" style="--b:#00785A;--f:#FFF6D6"><div class="pin">
+  <div class="t"><h2 class="on"><span>Zest</span><i></i></h2><p class="l">Take a photo of your plate and it estimates what’s on it, scores the meal and keeps your streak going.</p><small>My IIT Delhi project, from May 2026.</small><a class="go" href="https://github.com/AadityaS15/google-iitd">See the code on GitHub</a></div>
+  <div class="plate"><img src="img/thali.webp" alt="A steel thali with rajma, dal, curd, roti and rice, seen from above" width="900" height="900" id="thali"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="46" fill="none" stroke="#FFF6D6" stroke-opacity=".22" stroke-width="3.2"/><circle id="zest-ring" r="46" fill="none" stroke="#FFC53D" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/></svg><div class="tot" id="zest-tot"><b><span id="kcal">0</span> kcal</b>Rajma chawal, one plate<i><span id="z1"></span><span id="z2"></span><span id="z3"></span></i></div></div>
+</div></section>
+
+
+<style>
+/* Smaller things. Each picture stands on the line, and the words sit under it. Swap one by changing its figure. */
+#other{--over:45vh;position:relative;color:var(--ink);padding:clamp(70px,13vh,140px) 0 clamp(60px,11vh,120px)}
+#other h2{font-size:clamp(34px,4.6vw,76px);padding:0 clamp(18px,5vw,80px);margin-bottom:clamp(30px,6vh,64px)}
+#other .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,3.4vw,56px);padding:0 clamp(18px,5vw,80px);position:relative}
+#other .row::before{content:"";position:absolute;left:0;right:0;top:calc((100vw - 2*clamp(18px,5vw,80px) - 2*clamp(18px,3.4vw,56px))/3*.625);height:6px;background:currentColor}
+#other figure{margin:0;color:inherit}#other .ph{display:block;aspect-ratio:1.6;overflow:hidden}#other img{width:100%;height:100%;object-fit:cover;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+#other figure:hover img{transform:scale(1.045)}
+#other figcaption{padding-top:24px;display:grid;gap:8px;justify-items:start}#other b{font-weight:850;font-size:clamp(22px,2vw,32px);letter-spacing:-.03em;line-height:1}#other p{line-height:1.42;max-width:34ch}
+@media(max-width:760px){#other .row{grid-template-columns:minmax(0,1fr);gap:44px 0;padding:0}#other .row::before{display:none}#other .ph{margin:0 18px;width:auto}#other .ph+figcaption{border-top:5px solid;padding:16px 18px 0}}
+</style>
+<section id="other"><h2>Other projects</h2><div class="row">
+  <figure id="other-devanshi"><a class="ph" href="https://devanshi.art" tabindex="-1" aria-hidden="true"><img src="work/devanshi.webp" alt="" width="1200" height="750" loading="lazy"></a><figcaption><b>Devanshi Meena</b><p>Created a portfolio for a freelance creative and trainee pilot.</p><a class="go" href="https://devanshi.art">Open devanshi.art</a></figcaption></figure>
+  <figure id="other-atka"><a class="ph" href="#atka-stuck-payment" tabindex="-1" aria-hidden="true"><img src="work/atka.webp" alt="" width="1200" height="750" loading="lazy"></a><figcaption><b>Atka</b><p>What both phones should say when a payment gets stuck. A concept, not tested with a shopkeeper.</p><a class="go" href="#atka-stuck-payment">Get stuck</a></figcaption></figure>
+  <figure id="other-ank"><a class="ph" href="#ank-house-numbers" tabindex="-1" aria-hidden="true"><img src="work/ank.webp" alt="" width="1200" height="750" loading="lazy"></a><figcaption><b>Ank</b><p>House numbers built from window sections. A concept, and nobody has cut one yet.</p><a class="go" href="#ank-house-numbers">Make your number</a></figcaption></figure>
+</div></section>
+</main>
+
+
+
+
+
+
+
+
+
+<style>
+#many{height:580vh;background:var(--cream)}
+#many .cap{position:absolute;left:clamp(18px,5vw,80px);bottom:clamp(24px,6vh,64px);background:var(--ink);color:var(--cream);padding:16px 22px 18px;max-width:min(27em,calc(100vw - 36px));font-weight:700;font-size:clamp(19px,2vw,28px);line-height:1.22;letter-spacing:-.02em;transition:opacity .3s,translate .5s cubic-bezier(.2,.7,.1,1)}
+#many .cap.off{opacity:0;translate:0 10px}
+#many .cap a{display:block;font-size:16px;letter-spacing:0;margin-top:8px;width:max-content}
+</style>
+<section id="many" data-p data-k="many"><div class="pin"><canvas id="field" role="img" aria-label="One black circle is cut and slid, then repeats into rows of waves, then fills with colour"></canvas><div class="cap"><span id="many-say"></span></div></div></section>
+
+<style>
+#writing{background:var(--ink);padding:0 0 clamp(64px,11vh,130px)}#writing>.in{padding:clamp(64px,11vh,130px) clamp(18px,6vw,90px) 0}
+#writing h2{font-size:clamp(46px,9.4vw,150px)}
+/* Seven horses for the seven days pull the sun along the border. Today's is the one in colour. */
+#horses{padding:clamp(40px,8vh,84px) clamp(18px,5vw,80px) 0;overflow:clip}#horses svg{display:block;width:clamp(216px,23vw,330px);height:auto;will-change:transform}#horses .roll-on{transform-box:fill-box;transform-origin:50% 50%}
+#writing ul{list-style:none;margin:clamp(28px,5vh,60px) 0 20px;padding:0}#writing li{border-top:5px solid;padding:22px 0 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px 48px}
+#writing h3{font-size:clamp(26px,3.4vw,54px);line-height:.96}
+@media(max-width:700px){#writing li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="writing"><div id="horses" aria-hidden="true"></div><div class="edge" data-ink="#F4F2EB"></div><div class="in"><h2>I also write</h2><ul>
+  <li><h3>English in Tastes</h3><p>On Macaulay’s 1835 Minute, and what a language does to the people it is handed to. May 2026.</p></li>
+  <li><h3>Freud, Schopenhauer and Mommy Issues</h3><p>On two men who wrote about women and mostly told us about themselves. May 2026.</p></li>
+</ul><a class="go" href="https://aadityasabharwal.substack.com">Read The Syncretist on Substack</a></div></section>
+
+<style>
+#contact{background:var(--cream);color:var(--ink)}
+#contact .in{padding:clamp(64px,11vh,130px) clamp(18px,6vw,90px) clamp(20px,4vh,50px)}
+#contact h2{font-size:clamp(46px,9.4vw,150px)}#contact .in>p{font-size:clamp(19px,1.8vw,26px);margin:26px 0 22px;max-width:40ch}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:800;font-size:clamp(18px,2.4vw,34px)}.mail a{overflow-wrap:anywhere}
+.mail button{font:700 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ink);color:var(--cream);cursor:pointer}
+#else{display:flex;flex-wrap:wrap;gap:4px clamp(24px,4vw,60px);margin-top:clamp(28px,5vh,56px);font-size:clamp(20px,2.2vw,32px)}
+#join{height:230vh;background:var(--cream);color:var(--ink)}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,3vw,40px) 18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;font-size:15px;font-weight:600}
+#foot p{max-width:none}#foot{align-items:end}
+/* The Konark wheel, read the way it's read there: midnight at the top, anticlockwise, three minutes to a bead. Point at it to see the beads. */
+#made{display:flex;align-items:end;gap:16px}#wheel{flex:none;width:clamp(76px,9vw,132px);transition:transform .7s cubic-bezier(.3,0,.1,1);transform-origin:0 100%}#wheel svg{display:block;width:100%;height:auto}@media(hover:hover){#wheel:hover{transform:scale(2.3)}}
+.tiny{display:flex;align-items:center;gap:10px}#cel{width:34px;height:34px;flex:none;border:1.5px solid;background:url(img/frames.png) 0 0/800% 100%;animation:cel 1.6s steps(1) infinite}@keyframes cel{0.0%{background-position-x:0.000%}12.5%{background-position-x:14.286%}25.0%{background-position-x:28.571%}37.5%{background-position-x:42.857%}50.0%{background-position-x:57.143%}62.5%{background-position-x:71.429%}75.0%{background-position-x:85.714%}87.5%{background-position-x:100.000%}}
+#saath{position:absolute;left:18px;right:18px;text-align:center;max-width:none;opacity:0}@media(max-width:560px){#saath .both{display:none}}
+</style>
+<footer id="contact"><div class="in"><h2>Let’s build something together</h2><p>I work with people, side by side. If you’re making something and it needs a designer who also writes the code, tell me what it is and where it’s stuck.</p>
+<div class="mail"><a href="mailto:aaditya.sabharwal26@iimb.ac.in">aaditya.sabharwal26@iimb.ac.in</a><button id="copy">Copy email</button></div>
+<div id="else"><a class="go" href="https://www.behance.net/aadityasabharw1">Behance</a><a class="go" href="https://www.linkedin.com/in/aaditya-sabharwal-ab620422a/">LinkedIn</a><a class="go" href="https://github.com/AadityaS15">GitHub</a><a class="go" href="https://x.com/chillichapato">X</a><a class="go" href="https://aadityasabharwal.substack.com">Substack</a></div></div>
+<div id="join" data-p data-k="join"><div class="pin"><div id="name2" aria-hidden="true"></div>
+  <p class="dict" id="saath"><b>saath</b> <span class="ipa">/saːt̪ʰ/</span> <i>adverb</i> &nbsp;together<span class="both">, in Hindi and in Punjabi</span></p><div id="foot"><div id="made"><span id="wheel" role="img"></span><p>Made in Delhi. <span id="delhi"></span></p></div><p class="tiny"><i id="cel" role="img" aria-label="Eight small drawings of a circle breaking out of a box"></i>One circle, no words. Abstract storytelling in eight frames.</p></div></div></div>
+</footer>
+</div>
+
+
+<style>
+/* The Cheriyal page. Colours are the painter's own: red ground, shell white, lamp black, turmeric, indigo. It stays still. */
+#cheriyal-studio{--red:#C3190F;--black:#120A07;--shell:#FFF4DC;--turm:#F6B40E;--indigo:#1D2B7D;background:var(--red);color:var(--shell)}
+.band{padding:clamp(56px,9vh,116px) clamp(18px,6vw,90px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.band h2{font-size:clamp(38px,6.6vw,96px)}
+.band p{max-width:56ch}.band>p{margin-left:max(0px,calc((100% - 1240px)/2));margin-right:0}.band .big{font-size:clamp(19px,1.8vw,25px);line-height:1.38;max-width:48ch}
+.back{display:block;padding:18px clamp(18px,6vw,90px);font-weight:800}
+.back a{display:inline-block;padding:8px 0}
+.phone{--s:.8;width:calc(390px*var(--s));height:calc(844px*var(--s));border-radius:calc(34px*var(--s));overflow:hidden;flex:none;position:relative;background:var(--black);outline:calc(11px*var(--s)) solid var(--black)}
+.phone>div{width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;line-height:normal;letter-spacing:normal}
+.phone h1,.phone p{text-transform:none;max-width:none}
+#ch-top{padding-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,100px);align-items:center;padding-inline:clamp(18px,6vw,90px);padding-bottom:clamp(48px,8vh,96px);max-width:1420px;margin:auto}
+#ch-top h1{font-size:clamp(50px,9vw,138px);margin-left:-.04em}
+#ch-top .t{display:grid;gap:clamp(18px,3vh,30px)}
+.sub{background:var(--black);padding:18px 20px 20px;border-radius:6px;min-height:8.7em;max-width:56ch;display:grid;gap:6px;align-content:start}
+.sub b{font-size:clamp(22px,2.3vw,32px);line-height:1.1;letter-spacing:-.02em}
+.key{font:700 16px Archivo,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--black);color:var(--shell);cursor:pointer;justify-self:start}
+@media(max-width:820px){#ch-top{grid-template-columns:minmax(0,1fr)}#ch-top .t{display:contents}#ch-top .sub{order:2}#ch-top .phone{justify-self:center;order:3;margin-top:-8px}#ch-top .key{order:4}}
+</style>
+<article id="cheriyal-studio" hidden>
+<div class="back"><a href="#work-cheriyal">Back to all work</a></div>
+<header id="ch-top">
+  <div class="t">
+    <h1>Cheriyal<br>Studio</h1>
+    <p class="big">In Cheriyal, Telangana, painters tell whole stories on long red scrolls. Much of what they know lives in their heads and hands. I designed both sides of an app for that: one phone for the painter, and one for the person learning from him.</p>
+    <div class="sub" aria-live="polite"><b id="says"></b><span id="what"></span></div>
+    <p>This is the painter’s phone. It speaks Telugu, so the black box says in English what is going on. Tap anywhere on it to go through. It’s a prototype, so it doesn’t record anything yet.</p>
+    <button class="key" id="again" style="background:var(--shell);color:var(--black)">Start again</button>
+  </div>
+  <div class="phone" style="--s:.82"><div id="his"></div></div>
+</header>
+
+<style>
+#first{background:var(--shell);color:var(--black)}
+#first .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:clamp(28px,5vh,56px)}
+#first img{border:3px solid var(--black);width:100%;height:auto}
+#first figure{margin:0}#first figcaption{margin-top:12px;font-size:15px}
+#first .t{display:grid;gap:18px}
+#six{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(20px,3vh,32px);padding:0;list-style:none}
+#six li{display:grid;gap:12px;align-content:start}
+#six .phone{--s:.44}#six p{font-size:15px;line-height:1.42}#six b{display:block;font-size:17px}
+#first h3{font-size:clamp(26px,3.2vw,46px);margin-top:clamp(48px,8vh,90px)}
+@media(max-width:1239px){#six{grid-template-columns:repeat(3,178px);justify-content:space-between;row-gap:32px}}
+@media(max-width:820px){#first .ba{grid-template-columns:minmax(0,1fr)}#six{grid-template-columns:repeat(6,200px);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(18px,6vw,90px));padding:10px clamp(18px,6vw,90px) 14px;gap:18px;justify-content:start}#six li{scroll-snap-align:center}#six .phone{--s:.51}}
+</style>
+<section class="band" id="first">
+  <h2>We drew six screens<br>and none were his</h2>
+  <div class="ba">
+    <div class="t">
+      <p class="big">This started at a two-hour designathon in September 2026.</p>
+      <p class="big">Our brief said the main user was a painter over 50 who speaks Telugu and has no free hand to type with. Then we drew a path, a lesson, a result, quests, a league and a profile. All of that is the learner’s app. The painter had nothing to hold.</p>
+      <p class="big">When I came back to it in December, I started with his phone.</p>
+    </div>
+    <figure><img src="img/cheriyal.jpg" width="1200" height="675" alt="Three grey-box phone wireframes: learning path, lesson session, lesson completed"><figcaption>Before: three of the six wireframes from the designathon.</figcaption></figure>
+  </div>
+  <h3>After: his phone, one thing at a time</h3>
+  <ol id="six"></ol>
+</section>
+
+<style>
+#rule{background:var(--black);color:var(--shell)}
+#rule .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,80px);align-items:center}
+#rule .t{display:grid;gap:20px}
+#rule svg{display:block;width:100%;height:auto}
+#rule h3{font-size:clamp(26px,3.2vw,46px);margin:clamp(40px,7vh,80px) auto 12px}
+#say-it{display:block;width:100%;max-width:none;margin:22px 0 0;padding:0;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;height:clamp(150px,24vh,230px);overflow:hidden;position:relative}
+#say-it svg{height:100%;width:100%}
+#rule .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+#rule .row .key{background:var(--shell);color:var(--black)}#rule .row .key[aria-pressed=false]{background:#3a2c26;color:var(--shell)}
+#rule .row span{margin-right:6px}
+@media(max-width:820px){#rule .two{grid-template-columns:minmax(0,1fr)}#say-it{height:150px}}
+</style>
+<section class="band" id="rule">
+  <div class="two">
+    <div class="t">
+      <h2>One shape draws all of it</h2>
+      <p class="big">Cross two equal circles and there’s an almond in the middle. Make it longer, thinner or turn it, and it becomes an eye, a petal, a leaf, a lash or a crown. Nearly everything on both phones is that almond.</p>
+      <p class="big">His voice is drawn with it too. One flower is one breath, one petal is one beat, and a louder breath makes a bigger flower. So every recording looks different, and he can find one without reading.</p>
+    </div>
+    <svg id="almond" viewBox="0 0 620 420" role="img" aria-label="Two equal circles crossing, with the almond where they overlap filled red. Beside them, the same almond as an eye and as a flower."></svg>
+  </div>
+  <h3>Try it with a rhythm</h3>
+  <p>Tap the cloth the way you’d talk. Press longer to be louder. Stop for a second, and the next tap starts a new breath.</p>
+  <button id="say-it" aria-label="Tap a rhythm to grow a border"><svg id="cloth-svg" preserveAspectRatio="xMinYMid meet" aria-hidden="true"></svg></button>
+  <div class="row"><span>Who can hear it?</span><button class="key" data-g="one" aria-pressed="true">One person</button><button class="key" data-g="home" aria-pressed="false">His home</button><button class="key" data-g="all" aria-pressed="false">Everyone</button><button class="key" id="wipe" style="margin-left:auto">Clear the cloth</button></div>
+  <p style="margin-top:14px">The colour of the cloth is the privacy setting: white for one person, indigo for home, turmeric for everyone.</p>
+</section>
+
+<style>
+#learn-side{background:var(--turm);color:var(--black)}
+#learn-side .two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,7vw,120px);align-items:center}
+#learn-side .t{display:grid;gap:22px}
+#learn-side dl{margin:0;display:grid;border-bottom:3px solid}
+#learn-side dl div{border-top:3px solid;padding:13px 0;display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:16px}
+#learn-side dt{font-weight:850;font-size:20px;line-height:1.25}#learn-side dd{margin:0}
+@media(max-width:820px){#learn-side .two{grid-template-columns:minmax(0,1fr)}#learn-side .phone{justify-self:center;order:2}}
+</style>
+<section class="band" id="learn-side">
+  <div class="two">
+    <div class="phone" style="--s:.82"><div id="learner"></div></div>
+    <div class="t">
+      <h2>The learner still gets a streak</h2>
+      <p class="big">Duolingo is hard to put down, and I wanted to keep that. So the learner still has short lessons, a streak, a league and a mascot, each one redrawn as part of the painting. This phone works too.</p>
+      <dl>
+        <div><dt>Streak</dt><dd>Your own border, one flower longer every day.</dd></div>
+        <div><dt>Points</dt><dd>Petals.</dd></div>
+        <div><dt>League</dt><dd>Everyone’s border, side by side. More practice makes a longer one.</dd></div>
+        <div><dt>Mascot</dt><dd>A deer built from the same almond. He’s sad when you get it wrong.</dd></div>
+        <div><dt>Feedback</dt><dd>The master’s voice under your own drawing. Tap a flower to hear that breath, then draw the eye again on top of his shape.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+#gone{background:var(--shell);color:var(--black)}
+#gone table{width:100%;border-collapse:collapse;margin-top:clamp(26px,5vh,54px);font-size:clamp(17px,1.5vw,21px);line-height:1.38}
+#gone th{text-align:left;font-weight:850;padding:0 24px 12px 0}#gone td{border-top:3px solid;padding:18px 24px 20px 0;vertical-align:top;width:50%}
+@media(max-width:600px){#gone th,#gone td{padding-right:14px}}
+</style>
+<section class="band" id="gone">
+  <h2>What I dropped</h2>
+  <table><thead><tr><th scope="col">In the first version</th><th scope="col">Now</th></tr></thead><tbody>
+    <tr><td>The master’s feedback sat three steps down, under Profile.</td><td>The master has his own tab, right next to the lessons.</td></tr>
+    <tr><td>Five tabs: Learn, Studio, Quests, Ranks and Profile.</td><td>Four: Learn, Quests, League and Master.</td></tr>
+    <tr><td>XP and gems, borrowed from games.</td><td>Petals, which are also what the borders are made of.</td></tr>
+  </tbody></table>
+</section>
+
+<style>
+#true{background:var(--black);color:var(--shell)}
+#true .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,56px)}
+#true h3{font-size:clamp(24px,2.4vw,34px);margin-bottom:12px;letter-spacing:-.03em;line-height:1}
+#who .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(24px,4vh,44px)}
+#who h3{font-size:clamp(22px,2vw,30px);margin-bottom:10px;letter-spacing:-.03em;line-height:1}
+@media(max-width:820px){#true .cols,#who .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="true">
+  <h2>Nobody has used it yet</h2>
+  <p class="big" style="margin-top:24px">Every button works, but that’s all I can say so far. Three things are still open.</p>
+  <div class="cols">
+    <div><h3>A person over 50</h3><p>I want someone to record an answer and save it without being told how. Whatever stops them goes on this page, next to what I changed.</p></div>
+    <div><h3>A painter</h3><p>Our survey had ten answers, and all of them came from people who might want to learn. No painter has been asked yet.</p></div>
+    <div><h3>The Telugu</h3><p>A Telugu speaker still has to read these lines and tell me what sounds wrong.</p></div>
+  </div>
+</section>
+<section class="band" id="who">
+  <h2>How it was made</h2>
+  <div class="cols">
+    <div><h3>The first version</h3><p>Two hours with a team at a designathon, September 2026. Research, user flow and six wireframes.</p></div>
+    <div><h3>The redesign</h3><p>Me, December 2026. Both phones, every screen and the way the borders are drawn.</p></div>
+  </div>
+  <div class="lotus" role="img" aria-label="A lotus, cut in half and slid along a line. It opens at sunrise in Delhi and shuts after sunset."></div>
+  <p style="margin-top:26px;margin-bottom:0"><a class="go" href="#work-cheriyal">Back to all work</a></p>
+</section>
+</article>
+
+
+<style>
+/* The Unacademy case. One rule for every chart here: profit stands on the line, loss hangs from it. */
+#unacademy-plus{--am:#E0A93F;--ink:#151412;--paper:#FBF6EA;--red:#A3452E;--grn:#24573F;background:var(--am);color:var(--ink)}
+#unacademy-plus .lead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px clamp(24px,6vw,100px);align-items:end;max-width:1420px;margin:auto;padding:6px clamp(18px,6vw,90px) 34px}
+#unacademy-plus h1{font-size:clamp(48px,6.9vw,108px);margin-left:-.045em;line-height:.84}
+#unacademy-plus .lead p{max-width:46ch;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
+#model{background:var(--ink);color:var(--paper)}
+#model .wrap{max-width:1420px;margin:auto;padding:clamp(26px,5vh,56px) clamp(18px,6vw,90px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
+#model label{display:block;font-weight:600;margin-top:22px}#model label:first-child{margin-top:0}#model output{font-weight:850}
+#model input[type=range]{width:100%;height:44px;accent-color:#E0A93F}
+#model .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#model .picks button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#37332b;color:var(--paper);font:700 16px Archivo,sans-serif;cursor:pointer}#model .picks button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#m-sun{display:block;width:100%;height:auto}#m-say{margin-top:22px;font-size:17px;min-height:4.4em}
+#money{background:var(--paper)}#money .big,#two .big,#break .big{margin-top:20px}
+#money svg,#break svg{display:block;width:100%;height:auto;margin-top:clamp(28px,5vh,52px)}#money svg text,#break svg text{font-family:Archivo,sans-serif;fill:var(--ink)}
+#how{background:var(--ink);color:var(--paper)}#how ol{list-style:none;margin:clamp(28px,5vh,52px) auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px)}#how li{border-top:6px solid var(--am);padding-top:16px}#how b{display:block;font-size:22px;font-weight:850;line-height:1.1;letter-spacing:-.02em;margin-bottom:10px}#how li:last-child{border-color:#D9765C}
+#two{background:var(--am)}#two table{width:100%;border-collapse:collapse;margin-top:clamp(26px,5vh,52px);font-size:clamp(16px,1.35vw,19px);line-height:1.35}#two th{text-align:left;font-weight:850;padding:0 20px 12px 0;vertical-align:bottom}#two td{border-top:3px solid;padding:15px 20px 17px 0;vertical-align:top}#two td:first-child{font-weight:850}
+#stop{background:var(--ink);color:var(--paper)}#stop .cols,#team .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,52px)}#stop h3,#team h3{font-size:clamp(22px,2.2vw,32px);margin-bottom:12px;letter-spacing:-.03em;line-height:1}
+#team{background:var(--paper)}
+#break{background:var(--paper)}
+@media(max-width:900px){#unacademy-plus .lead,#model .wrap{grid-template-columns:minmax(0,1fr)}#how ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#stop .cols,#team .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#two table,#two tbody,#two tr,#two td{display:block;width:100%}#two thead{display:none}#two tr{border-top:3px solid;padding:14px 0}#two td{border:0;padding:3px 0}#two td[data-k]::before{content:attr(data-k) ": ";font-weight:700}#how ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article id="unacademy-plus" hidden>
+<div class="back"><a href="#work-unacademy">Back to all work</a></div>
+<header>
+  <div class="lead"><h1>Unacademy<br>Plus</h1><p>The question was how to sell a ₹3,999 exam course without burning money on ads. Our answer was a pilot of 10,000 students where six in every ten come without an ad. This is the working behind it, and you can change the numbers.</p></div>
+  <div id="model"><div class="wrap">
+    <div>
+      <label for="m-free">Students who come without ads: <output id="m-free-o"></output></label><input type="range" id="m-free" min="0" max="10" step="1" value="6">
+      <label>Price of the course</label><div class="picks" id="m-price"></div>
+      <label>What happens to ad prices</label><div class="picks" id="m-ads"></div>
+      <p id="m-say" aria-live="polite"></p>
+    </div>
+    <svg id="m-sun" viewBox="0 0 640 440" role="img" aria-label="The pilot’s first-year result. Profit stands on the line and loss hangs from it."></svg>
+  </div></div>
+</header>
+<section class="band" id="money">
+  <h2>An ad costs more than a student brings in</h2>
+  <p class="big">Out of ₹3,999, tax, teaching, delivery and refunds take ₹2,082. That leaves ₹1,917 to find the student in the first place. We estimated ₹2,350 to find one through ads, so every student from an ad starts at a loss.</p>
+  <svg id="money-svg" role="img" aria-label="3,999 rupees goes down to 1,917 after tax and course costs. A student without ads leaves 1,567 rupees. A student from ads loses 433 rupees."></svg>
+</section>
+<section class="band" id="how">
+  <h2>Six in ten have to find it themselves</h2>
+  <ol><li><b>They search</b><p>Pages for the exam, the syllabus and past papers. Each one leads to a free test.</p></li><li><b>They watch</b><p>Free videos in Hinglish and regional languages, each linked to the same free test.</p></li><li><b>They ask friends</b><p>Telegram and WhatsApp groups, where a trial class is one tap away.</p></li><li><b>The other four see an ad</b><p>Only parents and adult students are shown one. Nobody under 18 is targeted.</p></li></ol>
+</section>
+<section class="band" id="two">
+  <h2>One person studies, another one pays</h2>
+  <p class="big">The student uses the course, but it’s usually a parent who pays. They worry about different things, so each step has to answer both.</p>
+  <table><thead><tr><th scope="col">Step</th><th scope="col">The student asks</th><th scope="col">The parent asks</th><th scope="col">What they get</th></tr></thead><tbody>
+    <tr><td>Finding it</td><td data-k="Student">Is this better than free YouTube?</td><td data-k="Parent">Is it as good as offline coaching?</td><td>A free test for the student, a syllabus map for the parent</td></tr>
+    <tr><td>Trying it</td><td data-k="Student">Can I keep up?</td><td data-k="Parent">Will my child use it?</td><td>A live class and daily practice, and a weekly progress report</td></tr>
+    <tr><td>Paying</td><td data-k="Student">Plus or the expensive one?</td><td data-k="Parent">Are there hidden fees?</td><td>The two plans side by side, and one price with tax included</td></tr>
+    <tr><td>Afterwards</td><td data-k="Student">Who helps if I’m stuck?</td><td data-k="Parent">Why would I pay more later?</td><td>An upgrade if scores dip, with unused money taken off the price</td></tr>
+  </tbody></table>
+</section>
+<section class="band" id="break">
+  <h2>What would break it</h2>
+  <p class="big">We tried to make our own plan fail. Each bar is the first-year result of the pilot, in lakhs of rupees, if that one thing goes wrong.</p>
+  <svg id="break-svg" role="img" aria-label="Nine results: plan 37, ads cost 35% more 4, free channels cost double 16, only four in ten come free minus 3, both of those minus 53, price cut to 2,999 minus 45, two teachers leave 3, two leave with backups 32, a fifth fewer buyers 21"></svg>
+</section>
+<section class="band" id="stop">
+  <h2>When to stop spending</h2>
+  <div class="cols">
+    <div><h3>Halve the ads</h3><p>If one student from ads costs more than ₹2,350 for 72 hours.</p></div>
+    <div><h3>Stop the ads</h3><p>If the average student costs more than ₹1,500. At ₹1,517 the pilot makes nothing.</p></div>
+    <div><h3>Pay in three steps</h3><p>₹43.5 lakh first. The next ₹32.25 lakh comes after day 30 and the last ₹79.25 lakh after day 60, and only if the targets are met.</p></div>
+  </div>
+</section>
+<section class="band" id="team">
+  <h2>Where this comes from</h2>
+  <div class="cols">
+    <div><h3>The competition</h3><p>It was held for Unacademy at my college, IIM Bangalore, in December 2026. We were a team of three.</p></div>
+    <div><h3>The numbers</h3><p>The price and the tax are real. Every cost, and how many students renew, is our own estimate. None of it is Unacademy’s internal data.</p></div>
+  </div>
+  <div class="lotus" role="img" aria-label="A lotus, cut in half and slid along a line. It opens at sunrise in Delhi and shuts after sunset."></div>
+  <p style="margin-top:26px;margin-bottom:0;display:flex;flex-wrap:wrap;gap:4px 34px"><a class="go" href="https://drive.google.com/file/d/12hYzuwFXzT6vjNaDMpZWbI-tj1Bm5YmZ/view">See the deck</a><a class="go" href="https://drive.google.com/file/d/1nHSLXJqpIJbAhxCKBT2qDhTGXa5gRYzm/view">See the memo</a><a class="go" href="#work-unacademy">Back to all work</a></p>
+</section>
+</article>
+
+
+<style>
+/* Ank: a washed green wall, charcoal, white. The tool is the picture. */
+#ank-house-numbers{--wall:#A9C7A0;--ink:#1f2420;--paper:#F4F3EC;background:var(--wall);color:var(--ink)}
+#ank-house-numbers .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(24px,6vw,100px);align-items:end;max-width:1420px;margin:auto;padding:6px clamp(18px,6vw,90px) 26px}
+#ank-house-numbers h1{font-size:clamp(76px,15vw,220px);margin-left:-.05em;line-height:.8}
+#ank-house-numbers .lead p{max-width:46ch;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
+#wall{display:block;width:100%;height:clamp(250px,46vh,520px);background:var(--wall)}
+.ctl{background:var(--ink);color:#fff}
+.ctl form{max-width:1420px;margin:auto;padding:22px clamp(18px,6vw,90px) 26px;display:grid;grid-template-columns:minmax(150px,1fr) auto minmax(0,1.5fr) minmax(130px,.8fr) minmax(130px,.8fr);gap:18px 30px;align-items:end}
+.ctl label,.ctl legend{display:block;font-size:15px;font-weight:600;margin-bottom:8px;padding:0}.ctl fieldset{border:0;padding:0;margin:0}
+.ctl input[type=text]{width:100%;height:48px;font:800 26px Archivo,sans-serif;background:#fff;color:var(--ink);border:0;border-radius:6px;padding:0 14px;letter-spacing:.02em}
+.ctl .pick{display:flex;flex-wrap:wrap;gap:6px}.ctl .pick button{height:48px;min-width:48px;padding:0 14px;border:0;border-radius:6px;background:#3a413b;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.ctl .pick button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ctl .fin button{padding:0;width:48px;background:linear-gradient(135deg,var(--c1) 50%,var(--c2) 50%)!important;box-shadow:inset 0 0 0 2px #0004}.ctl .fin button[aria-pressed=true]{outline:3px solid #fff;outline-offset:3px}
+.ctl input[type=range]{width:100%;height:48px;accent-color:#A9C7A0}
+@media(max-width:1000px){.ctl form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl .wide{grid-column:1/-1}}
+@media(max-width:820px){#ank-house-numbers .lead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<article id="ank-house-numbers" hidden>
+<div class="back"><a href="#other">Back to all work</a></div>
+<header>
+  <div class="lead"><h1>Ank</h1><p>House numbers made out of window. Each one is built from straight lengths of aluminium section, the kind my family’s interiors business cuts for frames. Nothing is bent. Ank means numeral in Hindi.</p></div>
+  <svg id="wall" role="img" aria-label="The house number on a wall, with its height and width marked"></svg>
+  <div class="ctl"><form id="ank-form">
+    <div><label for="ank-text">Your number</label><input type="text" id="ank-text" value="22A/7" maxlength="6" autocomplete="off" spellcheck="false" inputmode="text"></div>
+    <fieldset><legend>Numerals</legend><div class="pick" id="ank-script"><button type="button" data-v="en" aria-pressed="true">123</button><button type="button" data-v="hi" aria-pressed="false" lang="hi" style="font-size:20px">१२३</button></div></fieldset>
+    <fieldset class="wide"><legend id="fin-name">Charcoal</legend><div class="pick fin" id="ank-fin"></div></fieldset>
+    <div><label for="ank-h">Height, <span id="h-out">200</span> mm</label><input type="range" id="ank-h" min="120" max="400" step="10" value="200"></div>
+    <div><label for="ank-w">Section, <span id="w-out">25</span> mm wide</label><input type="range" id="ank-w" min="16" max="40" step="1" value="25"></div>
+  </form></div>
+</header>
+
+<style>
+#apart{background:var(--paper)}#apart .big{margin-top:20px}
+#explode{display:block;width:100%;height:clamp(260px,44vh,480px);margin-top:28px}
+#explode text{font:600 14px Archivo,sans-serif;fill:var(--ink)}
+#cuts{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(28px,5vw,80px);margin-top:36px;align-items:start}
+#cuts table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}#cuts th{text-align:left;font-weight:850;padding:0 12px 10px 0}#cuts td{border-top:2px solid;padding:9px 12px 9px 0}#cuts td svg{display:block;height:20px;width:100%}
+#cuts td:nth-child(4){width:44%}
+#cuts .tot{display:grid;gap:14px}#cuts .tot b{display:block;font-weight:850;font-size:clamp(40px,5vw,68px);letter-spacing:-.045em;line-height:1}
+#cuts .key{background:var(--ink);color:#fff}
+@media(max-width:820px){#cuts{grid-template-columns:minmax(0,1fr)}#cuts td:nth-child(4),#cuts th:nth-child(4){display:none}}
+</style>
+<section class="band" id="apart">
+  <h2>Two angles, and that’s it</h2>
+  <p class="big">A window frame is straight pieces, cut and joined at the corners. So every piece here ends in a 90° or a 45° cut, and the saw never needs setting to anything else.</p>
+  <svg id="explode" role="img" aria-label="The same number pulled apart, each piece labelled with its length"></svg>
+  <div id="cuts"><div><table><thead><tr><th scope="col">How many</th><th scope="col">Length</th><th scope="col">Ends</th><th scope="col">To scale</th></tr></thead><tbody id="cut-rows"></tbody></table></div>
+  <div class="tot"><p><b id="t-n"></b>pieces to cut</p><p><b id="t-m"></b>of section, before you add the width of the saw blade for each cut</p><button class="key" id="cut-copy">Copy the cutting list</button><p style="font-size:15px">Lengths are along the longer edge. Mark the outside face first, because a 45° cut can go two ways.</p></div></div>
+</section>
+
+<style>
+#alls{background:var(--ink);color:#fff}#alls svg{display:block;width:100%;height:auto;margin-top:clamp(28px,5vh,52px)}
+#alls .big{margin-top:20px}
+</style>
+<section class="band" id="alls">
+  <h2>Hindi was the hard part</h2>
+  <p class="big">English numerals almost draw themselves out of right angles. Hindi ones are all curves and tails. The tails became single 45° pieces that hang from the piece above. ४ turned out to be my favourite, because it’s two crossed pieces standing on a diamond.</p>
+  <svg id="set-en" role="img" aria-label="Zero to nine in English numerals"></svg>
+  <svg id="set-hi" role="img" aria-label="Zero to nine in Hindi numerals"></svg>
+</section>
+
+<style>
+#nope{background:#D9622B;color:#fff}#nope ul{list-style:none;padding:0;margin:clamp(28px,5vh,52px) auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3.4vw,52px)}
+#nope li{display:grid;gap:16px;align-content:start}#nope li svg{display:block;width:100%;height:150px}#nope li b{display:block;font-size:18px}
+@media(max-width:820px){#nope ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section class="band" id="nope">
+  <h2>Drafts that didn’t make it</h2>
+  <ul id="drafts"></ul>
+</section>
+<section class="band" id="ank-open" style="background:var(--paper)">
+  <style>#ank-open .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,52px)}#ank-open h3{font-size:clamp(22px,2.2vw,32px);margin-bottom:12px;letter-spacing:-.03em;line-height:1}@media(max-width:820px){#ank-open .cols{grid-template-columns:minmax(0,1fr)}}</style>
+  <h2>Nobody has cut one yet</h2>
+  <div class="cols">
+    <div><h3>The first one</h3><p>The next step is one real number, cut from offcuts. I expect the thin diagonal pieces to be the hardest to hold.</p></div>
+    <div><h3>The section</h3><p>25 mm is my guess for now. The sliders are there so a real section can go in, and every length changes with it.</p></div>
+    <div><h3>Can you read it?</h3><p>Ten people who’ve never seen it, from across a road. B and D aren’t drawn yet, because in right angles they look like 8 and 0.</p></div>
+  </div>
+  <div class="lotus" role="img" aria-label="A lotus, cut in half and slid along a line. It opens at sunrise in Delhi and shuts after sunset."></div>
+  <p style="margin-top:26px;margin-bottom:0"><a class="go" href="#other">Back to all work</a></p>
+</section>
+</article>
+
+
+<style>
+/* Atka: rose counter, ink, and one amber for anything that's stuck. */
+#atka-stuck-payment{--rose:#FFB3C4;--ink:#26101a;--amber:#FFB000;--green:#0B7A4B;--owe:#C2290B;--paper:#FFF6F2;background:var(--rose);color:var(--ink)}
+#atka-stuck-payment .lead{max-width:1420px;margin:auto;padding:6px clamp(18px,6vw,90px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(24px,6vw,100px);align-items:end}
+#atka-stuck-payment h1{font-size:clamp(70px,14vw,206px);margin-left:-.05em;line-height:.82}
+#atka-stuck-payment .lead p{max-width:46ch;font-size:clamp(18px,1.6vw,23px);line-height:1.4}
+#counter{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);gap:clamp(18px,3.6vw,56px);align-items:end;padding:34px 18px 0;position:relative}
+#counter:after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:#8C4A2A;border-top:10px solid #A85E38;z-index:0}
+.pay{width:318px;height:610px;border-radius:42px;background:#fff;outline:11px solid var(--ink);overflow:hidden;position:relative;z-index:1;margin-bottom:30px}
+.scr{height:100%;padding:34px 24px 24px;display:flex;flex-direction:column;gap:13px;background:var(--paper);color:var(--ink);font-family:Archivo,"Anek Devanagari",sans-serif}
+.scr[lang=hi]{font-family:"Anek Devanagari",Archivo,sans-serif}
+.scr h4{margin:0;font-weight:850;font-size:32px;line-height:1.04;letter-spacing:-.03em}.scr[lang=hi] h4{letter-spacing:0;line-height:1.18;font-size:30px;font-weight:800}
+.scr p{font-size:17px;line-height:1.38;max-width:none}.scr .sum{font-weight:850;font-size:76px;letter-spacing:-.05em;margin-top:26px}
+.scr[data-mood=held]{background:#FFE7AD}.scr[data-mood=ok]{background:#CDEFD9}.scr[data-mood=owes]{background:#FFD9CC}
+.scr .acts{margin-top:auto;display:grid;gap:10px}.scr .acts button{min-height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;line-height:1.2;font-family:inherit;padding:8px 14px;cursor:pointer}.scr .acts .two{background:none;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}.scr .acts em{font-style:normal;font-size:15px}
+.scr .who{border-top:3px solid;padding-top:10px;font-weight:700}.scr .who span{display:block;font-weight:500;font-size:14px}
+.track{position:relative;height:96px;margin:10px 34px 0;display:flex;justify-content:space-between;align-items:flex-end;font-size:14px}
+.track b{font-weight:700;width:0;display:flex;justify-content:center;white-space:nowrap}.track b:first-of-type{transform:translateX(-4px)}.track b:last-of-type{transform:translateX(-10px)}
+.track i{position:absolute;top:30px;height:8px;border-radius:4px;background:var(--ink)}.track .a{left:0;right:50%}.track .b{left:50%;right:0}
+.track[data-held=true] .b{background:repeating-linear-gradient(90deg,var(--ink) 0 9px,transparent 9px 18px);border-radius:0}
+.track:before,.track:after{content:"";position:absolute;top:20px;width:28px;height:28px;border-radius:50%;background:var(--paper);border:7px solid var(--ink);z-index:1}.track:before{left:-14px}.track:after{right:-14px}
+.coin{position:absolute;top:6px;z-index:2;min-width:74px;height:56px;border-radius:28px;background:var(--amber);border:5px solid var(--ink);display:grid;place-items:center;font-weight:850;font-size:18px;letter-spacing:-.02em;transform:translateX(-50%);transition:left .7s cubic-bezier(.5,0,.3,1)}
+.scr[data-mood=ok] .coin{background:#3CCB84}.scr[data-mood=owes] .coin{background:#FF7A52}
+#sound{width:176px;position:relative;z-index:1;margin-bottom:30px;display:grid;gap:14px;justify-items:center}
+#sound .say{background:var(--ink);color:#fff;border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.35;font-weight:600;min-height:5.2em;display:grid;align-items:center;position:relative;width:100%}
+#sound .say:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+#sound svg{display:block;width:150px}
+.ends{background:var(--ink);color:#fff;padding:20px clamp(18px,6vw,90px) 24px}.ends>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ends .key{background:#fff;color:var(--ink);min-height:48px}.ends .key:disabled{opacity:.35;cursor:not-allowed}.ends .amb{background:var(--amber)}.ends p{flex:1 1 260px;max-width:60ch}
+@media(max-width:1060px){#counter{grid-template-columns:repeat(2,auto);justify-content:center}#counter>span{display:none}#sound{grid-column:1/-1;grid-row:1;justify-self:center;width:min(330px,100%);grid-template-columns:minmax(0,1fr) 84px;align-items:center;margin-bottom:0}#sound .say{min-height:4.4em}#sound .say:after{display:none}#sound svg{width:84px}}
+@media(max-width:760px){#atka-stuck-payment .lead{grid-template-columns:minmax(0,1fr)}#counter{grid-template-columns:minmax(0,1fr);justify-items:center;padding-inline:0}.pair{display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:14px calc(50% - 159px) 0}.pair .pay{flex:none;scroll-snap-align:center}}
+@media(min-width:761px){.pair{display:contents}}
+</style>
+<article id="atka-stuck-payment" hidden>
+<div class="back"><a href="#other">Back to all work</a></div>
+<header>
+  <div class="lead"><h1>Atka</h1><p>The money has left her account. The shop hasn’t heard a thing. Two people are standing at a counter, and both phones are useless. Atka means stuck, and this is a design for that minute.</p></div>
+  <div id="counter"><span></span>
+    <div class="pair"><div class="pay" id="p-c" role="group" aria-label="The customer’s phone"></div><div class="pay" id="p-s" role="group" aria-label="The shopkeeper’s phone" style="order:2"></div></div>
+    <div id="sound" style="order:1"><div class="say" id="says-box" aria-live="polite"></div><svg viewBox="0 0 150 108" aria-hidden="true"><path d="M14 16h122l10 84H4z" fill="#26101a"/><path d="M22 24h106l6 50H16z" fill="#4a2c39"/><g fill="#26101a"><circle cx="46" cy="40" r="4"/><circle cx="62" cy="40" r="4"/><circle cx="78" cy="40" r="4"/><circle cx="94" cy="40" r="4"/><circle cx="110" cy="40" r="4"/><circle cx="46" cy="56" r="4"/><circle cx="62" cy="56" r="4"/><circle cx="78" cy="56" r="4"/><circle cx="94" cy="56" r="4"/><circle cx="110" cy="56" r="4"/></g><circle cx="75" cy="88" r="5" fill="#FFB000"/></svg></div>
+  <span style="order:3"></span></div>
+  <div class="ends"><div>
+    <p id="ends-help"></p>
+    <button class="key amb" id="end-in" disabled>It reaches the shop</button><button class="key amb" id="end-back" disabled>It comes back to her</button><button class="key" id="atka-again">Start again</button><button class="key" id="atka-lang" lang="hi">हिन्दी</button>
+  </div></div>
+</header>
+
+<style>
+#atka-why{background:var(--paper)}#atka-why .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:28px}#atka-why .two>div{display:grid;gap:16px;align-content:start}#atka-why .n{font-weight:850;font-size:clamp(96px,17vw,250px);letter-spacing:-.06em;line-height:.8}
+@media(max-width:820px){#atka-why .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="atka-why">
+  <h2>Somebody has to trust somebody</h2>
+  <div class="two">
+    <div><p class="big">When a shop payment gets stuck after the money has left, the rules give the system up to five days to send it back. It’s usually quicker, but nobody at the counter can know that.</p>
+    <p class="big">You can picture the rest. She shows him her screen, he shows her his, and both of them are telling the truth.</p>
+    <p style="font-size:15px">The deadline is from <a href="https://www.businesstoday.in/personal-finance/story/failed-upi-payment-why-some-refunds-take-one-day-and-others-five-days-under-rbi-rules-575762-2026-12-27">Business Today, December 2026</a>, on the Reserve Bank’s rules.</p></div>
+    <div><p class="n" aria-hidden="true">T+5</p><p class="big">I wanted one thing from the design. Ask each of them, separately, “who has the money right now?” They should give the same answer.</p></div>
+  </div>
+</section>
+
+<style>
+#atka-how{background:var(--amber)}#atka-how .big{margin-top:20px}
+#noted{display:grid;grid-template-columns:minmax(0,1fr) 318px minmax(0,1fr);gap:0 clamp(20px,4vw,60px);margin-top:48px;align-items:stretch}
+#noted .pay{margin:0}#noted ol{list-style:none;margin:0;padding:0;position:relative}#noted li{position:absolute;left:0;right:0}
+#noted li b{display:block;font-size:19px}#noted li p{font-size:16px;line-height:1.42}#noted .l{text-align:right}#noted .l p{margin-left:auto}
+#noted li:before{content:"";position:absolute;top:12px;width:clamp(20px,4vw,60px);border-top:3px solid var(--ink)}#noted .l li:before{left:100%}#noted .r li:before{right:100%}
+#noted .l li{padding-right:12px}#noted .r li{padding-left:12px}
+@media(max-width:900px){#noted{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px}#noted li{position:static;margin-bottom:16px}#noted li:before{display:none}#noted .l{text-align:left}#noted .l p{margin-left:0}#noted ol{width:100%}#noted .pay{order:-1}#noted .l li,#noted .r li{padding:0}}
+</style>
+<section class="band" id="atka-how">
+  <h2>One picture, two phones</h2>
+  <p class="big">Both of them see the same line with the same coin on it, in the same place. Here’s the shopkeeper’s side.</p>
+  <div id="noted">
+    <ol class="l"><li style="top:30px"><b>The state, in plain words</b><p>It doesn’t say pending or processing. It says what’s true.</p></li><li style="top:392px"><b>The one-line answer</b><p>Word for word the same on both phones, so there’s nothing to argue about.</p></li></ol>
+    <div class="pay" id="p-note" inert aria-hidden="true"></div>
+    <ol class="r"><li style="top:190px"><b>Where the coin is</b><p>The line behind it is solid because that part happened. The line ahead is broken because it hasn’t.</p></li><li style="top:478px"><b>Two honest ways out</b><p>Let her go on a slip, or take cash. Either way the phone remembers who owes whom, whichever way the money lands.</p></li></ol>
+  </div>
+</section>
+
+<style>
+#atka-four{background:var(--ink);color:#fff}#fours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:36px;list-style:none;padding:0}
+#fours li{display:grid;gap:14px;align-content:start}#fours h3{font-size:19px;letter-spacing:-.02em;text-transform:none;line-height:1.2;min-height:2.4em}#fours .mini{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px 16px;display:grid;gap:6px;min-height:156px;align-content:start}#fours .mini b{font-size:19px;line-height:1.12;letter-spacing:-.02em}#fours .mini span{font-size:14px;font-weight:700}#fours .mini p{font-size:15px;line-height:1.38}
+@media(max-width:1000px){#fours{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:560px){#fours{grid-template-columns:minmax(0,1fr)}#fours h3{min-height:0}}
+</style>
+<section class="band" id="atka-four">
+  <h2>It can end four ways</h2>
+  <p class="big" style="margin-top:20px">Two choices at the counter, and two ways the money can land. In two of the four, somebody ends up owing somebody, and that’s where people get hurt today.</p>
+  <ul id="fours"></ul>
+</section>
+
+<style>
+#atka-no{background:var(--rose)}#atka-no ul{list-style:none;padding:0;margin:40px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+#atka-no li{display:grid;gap:14px;align-content:start}#atka-no .d{height:260px;border:5px solid var(--ink);border-radius:22px;background:#fff;padding:20px 16px;display:grid;align-content:center;justify-items:center;text-align:center;gap:10px;font-size:15px;line-height:1.3;overflow:hidden}#atka-no .d strong{font-weight:850;font-size:25px;line-height:1.02;letter-spacing:-.03em}#atka-no li>b{font-size:18px}
+#atka-no .d u{text-decoration:none;display:block;border-radius:8px;border:3px solid;padding:6px 12px;font-weight:700}
+@media(max-width:900px){#atka-no ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(max-width:480px){#atka-no ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="atka-no">
+  <h2>Drafts I dropped</h2>
+  <ul>
+    <li><div class="d"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#e7d3d9" stroke-width="9"/><path d="M32 7a25 25 0 0 1 25 25" fill="none" stroke="#26101a" stroke-width="9" stroke-linecap="round"/></svg><strong>Processing</strong>Please wait</div><div><b>A spinner</b><p>It says wait, and doesn’t say for what, or for how long.</p></div></li>
+    <li><div class="d"><strong style="font-size:64px">0:28</strong>Checking with the bank</div><div><b>A countdown</b><p>It feels honest until it hits zero and nothing happens. I can’t promise a time the banks don’t promise.</p></div></li>
+    <li><div class="d" style="background:#C2290B;color:#fff"><strong>Payment failed?</strong><u>Pay again</u></div><div><b>A red screen</b><p>It hasn’t failed. This is the one that makes people pay twice.</p></div></li>
+    <li><div class="d"><strong>Show this to the shop</strong><svg width="92" height="92" viewBox="0 0 9 9" aria-hidden="true"><path d="M0 0h3v3H0zM6 0h3v3H6zM0 6h3v3H0zM4 0h1v2H4zM4 4h1v1H4zM6 4h2v1H6zM4 6h1v3H4zM6 6h1v1H6zM8 7h1v2H8zM6 8h1v1H6zM1 4h2v1H1z"/></svg></div><div><b>Proof on one phone</b><p>He still has to believe her screen. The same thing on his own phone doesn’t need believing.</p></div></li>
+  </ul>
+</section>
+<section class="band" id="atka-open" style="background:var(--paper)">
+  <style>#atka-open .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(28px,5vh,52px)}#atka-open h3{font-size:clamp(22px,2.2vw,32px);margin-bottom:12px;letter-spacing:-.03em;line-height:1}@media(max-width:820px){#atka-open .cols{grid-template-columns:minmax(0,1fr)}}</style>
+  <h2>It hasn’t met a shopkeeper yet</h2>
+  <div class="cols">
+    <div><h3>Who I’ll ask</h3><p>Ten shopkeepers and ten customers in a Delhi market. When did it last happen to you, and who gave in?</p></div>
+    <div><h3>What I’ll try</h3><p>Paper screens at a real counter, one for each person, and that one question asked to both of them apart.</p></div>
+    <div><h3>What I can’t know</h3><p>Whether the banks could tell both phones the same thing at the same second. This is a concept, and it isn’t for any real payment app.</p></div>
+  </div>
+  <div class="lotus" role="img" aria-label="A lotus, cut in half and slid along a line. It opens at sunrise in Delhi and shuts after sunset."></div>
+  <p style="margin-top:26px;margin-bottom:0"><a class="go" href="#other">Back to all work</a></p>
+</section>
+</article>
+
+<script src="cheriyal/cheriyal.js"></script>
+<script src="cheriyal/screens.js"></script>
+<script src="cheriyal/painter.js"></script>
+<script src="cheriyal/kiran.js"></script>
+<script src="cheriyal/learner.js"></script>
+<script src="atka/atka.js"></script>
+
+<script src="ank/ank.js"></script>
+<script src="js/mark.js"></script><script src="js/suns.js"></script>
+<script src="js/window.js"></script>
+<script src="js/plus.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
