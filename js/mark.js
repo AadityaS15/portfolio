@@ -21,16 +21,19 @@ window.Mark = (() => {
   const gem = (n, r0, r1, w, off = 0) => around(n, a => { const m = (r0 + r1) / 2, h = w / m; return `M${pt(r0, a)}L${pt(m, a + h)}L${pt(r1, a)}L${pt(m, a - h)}Z`; }, off);
   // The cut sun itself, bent round into a ring
   const ring = (n, r, R, off = 0) => around(n, a => { const q = (x, y) => { const t = a + x / r; return pt(r + y, t); }; let d = ''; for (const s of [1, -1]) { d += `M${q(s * R / 2 - R, 0)}`; for (let i = 1; i <= 10; i++) { const t = Math.PI - i / 10 * Math.PI; d += `L${q(s * R / 2 + Math.cos(t) * R, s * Math.sin(t) * R)}`; } d += 'Z'; } return d; }, off);
+  // The petal for the month we're in. It's drawn right on top of the plain one and turns with it.
+  const MONTH = (() => { const n = Date.now() / 864e5 + 2440587.5 - 2451545, g = (357.528 + .9856003 * n) * Math.PI / 180, L = 280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g); return (Math.floor((((L - 24.2 - n / 365.25 * .01396) % 360 + 360) % 360) / 30) + 1) % 12; })();
+  const now = (r0, r1, half) => petal(12, r0, r1, half).split('Z')[MONTH] + 'Z';
   const SUN = [
     [0, 'base', disc(100)], [0, 'line', band(96.6, .7)], [1, 'dot', beads(96, 93.6, 1.15)], [0, 'line', band(90.6, .7)],
     [-1, 'leafB', petal(36, 73.5, 89, .5, .5)], [-1, 'base', petal(36, 75.5, 86.4, .33, .5)], [-1, 'leafA', petal(36, 72.5, 88.6, .46)], [-1, 'base', petal(36, 75.5, 85.6, .3)], [-1, 'dot', gem(36, 77, 83.6, .8)],
     [0, 'base', disc(73)], [0, 'line', band(72, .8)], [1, 'tooth', tooth(60, 64.6, 70.2, .5)], [0, 'line', band(63.6, .8)],
     [-1, 'wave', ring(24, 56.6, 4.9)], [-1, 'dot', beads(24, 61, .75, .5) + beads(24, 52.3, .7, .5)], [0, 'line', band(49.8, .8)], [0, 'line', band(48, .35)],
-    [1, 'leafA', petal(12, 21, 46.6, .46)], [1, 'base', petal(12, 24, 43.4, .36)], [1, 'leafB', petal(12, 27, 40.4, .22)], [1, 'dot', gem(12, 37, 46.4, 1.9, .5)], [1, 'dot', beads(12, 33.4, 1, .5) + beads(12, 29.8, .7, .5)],
+    [1, 'leafA', petal(12, 21, 46.6, .46)], [1, 'base', petal(12, 24, 43.4, .36)], [1, 'leafB', petal(12, 27, 40.4, .22)], [1, 'now', now(21, 46.6, .46)], [1, 'nowIn', now(24, 43.4, .36)], [1, 'now', now(27, 40.4, .22)], [1, 'dot', gem(12, 37, 46.4, 1.9, .5)], [1, 'dot', beads(12, 33.4, 1, .5) + beads(12, 29.8, .7, .5)],
     [0, 'base', disc(22.4)], [0, 'line', band(21.6, .8)], [-1, 'dot', beads(24, 18.8, .85)], [-1, 'leafB', petal(12, 7, 16.8, .47)], [-1, 'base', petal(12, 8.4, 14.6, .28)], [0, 'hub', disc(7.2)], [0, 'base', disc(5)], [0, 'hub', disc(2.4)]
   ];
-  const PLAIN = { base: INK, line: '#6f695b', dot: '#b5563c', leafA: '#9b9482', leafB: '#4f6b57', tooth: '#5d584c', wave: '#8a8371', hub: '#bc8d43' };
-  const FULL = { base: '#FBFAF5', line: '#151412', dot: '#2C4680', leafA: '#A3452E', leafB: '#5C7A62', tooth: '#BC8D43', wave: '#2C4680', hub: '#A3452E' };
+  const PLAIN = { base: INK, line: '#6f695b', dot: '#b5563c', leafA: '#9b9482', leafB: '#4f6b57', tooth: '#5d584c', wave: '#8a8371', hub: '#bc8d43', now: '#E8A33A', nowIn: INK };
+  const FULL = { base: '#FBFAF5', line: '#151412', dot: '#2C4680', leafA: '#A3452E', leafB: '#5C7A62', tooth: '#BC8D43', wave: '#2C4680', hub: '#A3452E', now: '#E8A33A', nowIn: '#FBFAF5' };
   let P2; const mix = (a, b, t) => t <= 0 ? a : t >= 1 ? b : '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
   // half: 1 draws only what stands on the line, -1 only what hangs, 0 the whole sun. rich: 0 is a plain black sun, 1 has every ring.
   const sun = (g, x, y, R, { half = 0, turn = 0, rich = 1, colour = 0, from = PLAIN, to = FULL } = {}) => {
@@ -51,7 +54,7 @@ window.Mark = (() => {
     }
     for (const [dir, c, w] of b) { g.save(); g.translate(x, y); if (dir) g.rotate(turn * dir); g.drawImage(c, -w / 2, -w / 2, w, w); g.restore(); }
   };
-  const sunSvg = (c = PLAIN, half = 0) => { const k = 'h' + half; return (half ? `<clipPath id="${k}"><path d="${half > 0 ? dome(0, 100) : bowl(0, 100)}"/></clipPath><g clip-path="url(#${k})">` : '<g>') + SUN.map(([, role, d]) => `<path d="${d}" fill="${c[role]}"/>`).join('') + '</g>'; };
+  const sunSvg = (c = PLAIN, half = 0) => { const k = 'h' + half; return (half ? `<clipPath id="${k}"><path d="${half > 0 ? dome(0, 100) : bowl(0, 100)}"/></clipPath><g clip-path="url(#${k})">` : '<g>') + SUN.filter(p => c[p[1]]).map(([, role, d]) => `<path d="${d}" fill="${c[role]}"/>`).join('') + '</g>'; };
 
   // A border, like the edge of a saree: a line to stand on, a row of cut suns, beads
   const edge = (c = {}, n = 72) => { const { ground = CREAM, b = INK, c2 = INK } = c, w = 30, W = n * w; let m = '', d = ''; for (let i = -1; i <= n; i++) { const x = i * w, R = 9; m += `M${x - 4.5 - R} 47A${R} ${R} 0 0 0 ${x - 4.5 + R} 47ZM${x + 4.5 - R} 47A${R} ${R} 0 0 1 ${x + 4.5 + R} 47Z`; for (const k of [0, 7.5, 15, 22.5]) d += `M${x + k - 1.5} 66a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0Z`; d += `M${x + 15 - 1.6} 39a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0ZM${x - 1.6} 55a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z`; } return `<svg class="edge-svg" viewBox="0 29 ${W} 45" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M0 29h${W}v45H0z" fill="${ground}"/><path d="${m}" fill="${b}"/><path d="${d}M0 29h${W}v4H0zM0 60h${W}v2H0zM0 71h${W}v3H0z" fill="${c2}"/></svg>`; };

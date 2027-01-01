@@ -1,4 +1,4 @@
-// Three suns that tell the time in Delhi: a wheel for the hour, horses for the day, a lotus for daylight. Everything is counted, nothing is traced.
+// Suns that tell the time in Delhi: a wheel for the hour, horses for the day, a lotus for daylight, a petal for the month, a bowl for the ghati, and the moon. Everything is counted, nothing is traced.
 window.Suns = (() => {
   const INK = '#151412', CREAM = '#F4F2EB', RED = '#A3452E', GRN = '#5C7A62', BLU = '#2C4680', GLD = '#BC8D43', TAU = Math.PI * 2, f = n => Math.round(n * 100) / 100;
   const pt = (r, a) => f(Math.cos(a) * r) + ' ' + f(Math.sin(a) * r), P = (d, fill, x = '') => `<path d="${d}" fill="${fill}"${x}/>`, O = (r, w, c = INK, x = '') => `<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}"${x}/>`, D = (r, c) => `<circle r="${r}" fill="${c}"/>`;
@@ -48,5 +48,54 @@ window.Suns = (() => {
     return `<svg viewBox="-158 -106 316 212" width="${size}" style="max-width:100%;height:auto" aria-hidden="true">${half(1)}${half(0)}${line ? '' : `<path d="M-158 -1.6h316v3.2h-316z" fill="${ink}"/>`}</svg>`;
   };
 
-  return { konark, horses, DAYS, lotus };
+  // The twelve Adityas, one for each month. This is the sun in the opening. The petal for the month we're in is lit.
+  const ADITYA = [['Chaitra', 'Dhata'], ['Vaishakha', 'Aryama'], ['Jyeshtha', 'Mitra'], ['Ashadha', 'Varuna'], ['Shravana', 'Indra'], ['Bhadrapada', 'Vivasvan'], ['Ashvina', 'Tvashta'], ['Kartika', 'Vishnu'], ['Margashirsha', 'Amshu'], ['Pausha', 'Bhaga'], ['Magha', 'Pusha'], ['Phalguna', 'Parjanya']];
+  // the solar month from where the sun stands against the stars
+  const month = d => { const n = d / 864e5 + 2440587.5 - 2451545, r = Math.PI / 180, g = (357.528 + .9856003 * n) * r, L = 280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g), s = ((L - 24.2 - n / 365.25 * .01396) % 360 + 360) % 360; return (Math.floor(s / 30) + 1) % 12; };
+  const twelve = (m, { size = 520, lit = '#E8A33A' } = {}) => { const a = (m / 12) * TAU - Math.PI / 2, h = TAU / 12; return wrap(Mark.sunSvg({ ...Mark.PLAIN, now: 0, nowIn: 0 }) + P(leaf(a, 21, 46.6, .46 * h, .78), lit) + P(leaf(a, 24, 43.4, .36 * h, .78), INK) + P(leaf(a, 27, 40.4, .22 * h, .78), lit), size, 101); };
+
+  // Five suns, for the page that isn't there. Four ended before this one. Twenty cells for the twenty day signs, with today's lit, and dots for its number.
+  const SIGN = ['Cipactli, crocodile', 'Ehecatl, wind', 'Calli, house', 'Cuetzpalin, lizard', 'Coatl, snake', 'Miquiztli, death', 'Mazatl, deer', 'Tochtli, rabbit', 'Atl, water', 'Itzcuintli, dog', 'Ozomahtli, monkey', 'Malinalli, grass', 'Acatl, reed', 'Ocelotl, jaguar', 'Cuauhtli, eagle', 'Cozcacuauhtli, vulture', 'Ollin, movement', 'Tecpatl, flint', 'Quiahuitl, rain', 'Xochitl, flower'];
+  const count = d => { const n = Math.floor((+d + 198e5) / 864e5) + 2440588 - 584283; return { sign: ((n - 1) % 20 + 20) % 20, number: ((n + 3) % 13 + 13) % 13 + 1 }; };
+  const five = ({ sign, number }, { ink = '#F2D9B8', ground = '#14302F', now = '#E4572E', two = '#3F9C93', size = 520 } = {}) => {
+    const cell = (i, r0, r1, n, g = .0) => { const h = TAU / n / 2 - g, a = (i + .5) / n * TAU - Math.PI / 2; return `M${pt(r0, a - h)}A${r0} ${r0} 0 0 1 ${pt(r0, a + h)}L${pt(r1, a + h)}A${r1} ${r1} 0 0 0 ${pt(r1, a - h)}Z`; };
+    const at = (r, a, s) => `<g transform="translate(${pt(r, a)}) rotate(${f(a * 180 / Math.PI + 90)})">${s}</g>`;
+    // twenty small signs of my own, all from squares, steps and dots. They stand for the cells and aren't copies of the carved glyphs.
+    const G = ['M-4 3h8v-2h-2v-2h-2v-2h-2v2h-2z', 'M-3.500 -3h7v1.800h-5v1.200h5v4h-7v-1.800h5v-1.200h-5z', 'M-4 3v-3l4 -3.500l4 3.500v3h-2.500v-2.500h-3v2.500z', 'M-4 2h3v-4h2v4h3v1.800h-8z', 'M-4 -3h3v4h2v-4h3v1.700h-1.300v4h-5.400v-4h-1.300z'];
+    const cells = Array.from({ length: 20 }, (_, i) => { const on = i === sign, a = (i + .5) / 20 * TAU - Math.PI / 2; return P(cell(i, 46.500, 61, 20, .012), on ? now : i % 2 ? two : ink, i % 2 || on ? '' : '') + at(53.800, a, `<path d="${G[i % 5]}" transform="scale(${i % 10 < 5 ? 1 : -1} 1)" fill="${ground}"/>`); }).join('');
+    const quin = Array.from({ length: 40 }, (_, i) => { const a = (i + .5) / 40 * TAU - Math.PI / 2; return at(67, a, `<path d="M-4.300 -3.700h8.600v7.400h-8.600z" fill="none" stroke="${ink}" stroke-width=".7"/><path d="${dot(0, 0, .85) + dot(-2.300, -1.900, .7) + dot(2.300, -1.900, .7) + dot(-2.300, 1.900, .7) + dot(2.300, 1.900, .7)}" fill="${ink}"/>`); }).join('');
+    const ray = (a, big) => { const w = big ? .15 : .1, r = big ? 98 : 91; return `<path d="M${pt(r, a)}L${pt(72.500, a - w)}A72.500 72.500 0 0 1 ${pt(72.500, a + w)}Z" fill="${big ? ink : two}" stroke="${ground}" stroke-width="1.4"/><path d="M${pt(r - 7, a)}L${pt(75, a - w * .5)}M${pt(r - 7, a)}L${pt(75, a + w * .5)}" stroke="${ground}" stroke-width="1.1"/>${P(dot(Math.cos(a) * 76, Math.sin(a) * 76, 1.300), ground)}`; };
+    const step = 'M-4.6 5h9.200v-2.200h-2v-2.200h-1.500v-2.200h-2.200v2.200h-1.500v2.200h-2z';
+    const fret = Array.from({ length: 8 }, (_, g) => [.25, .5, .75].map((q, j) => at(j === 1 ? 81.500 : 79, (g + q) / 8 * TAU - Math.PI / 2, `<path d="${step}" transform="scale(${j === 1 ? 1.75 : 1.3})" fill="${j === 1 ? ink : two}"/>` + D(j === 1 ? 1.300 : .9, ground).replace('/>', ` cy="${j === 1 ? 5 : 3.500}"/>`) + D(j === 1 ? 1.700 : 1.200, now).replace('/>', ` cy="${j === 1 ? -9.500 : -8}"/>`))).join('')).join('');
+    const ended = [1, 3, 5, 7].map(i => at(33.500, i / 8 * TAU - Math.PI / 2, `<path d="M-8 -7.500h16v15h-16z" fill="none" stroke="${ink}" stroke-width="1"/><g transform="scale(.105)"><path d="${Mark.path(1, 48)}" fill="${ink}" opacity=".5"/></g>`)).join('');
+    const nums = Array.from({ length: number }, (_, k) => at(43.300, (sign + .5) / 20 * TAU - Math.PI / 2 + (k - (number - 1) / 2) * .055, D(.95, now))).join('');
+    return wrap(D(106, ground) + O(104, 1.200, ink) + P(beads(104, 101.500, .8), ink) + fret + Array.from({ length: 8 }, (_, i) => ray(i / 8 * TAU - Math.PI / 2, !(i % 2))).join('') + O(72, .8, ink) + quin + O(62.300, .9, ink) + cells + O(45, .6, ink) + nums + O(41, .5, ink) + ended + D(20, ground) + O(20, 1.100, ink) + P(petals(16, 12.500, 18.800, .46), two) + D(11.500, now) + O(11.500, .8, ground) + D(3.400, ground), size);
+  };
+
+  const RAD = Math.PI / 180, L = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"${x}/>`, list = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join(''), box = (v, s, size) => `<svg viewBox="${v}" width="${size}" style="max-width:100%;height:auto" aria-hidden="true">${s}</svg>`;
+  const days = d => d / 864e5 + 2440587.5 - 2451545, sunLon = n => { const g = (357.529 + .98560028 * n) * RAD; return 280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g); };
+  // The water clock. A bowl with a hole in it takes 24 minutes to sink, and sixty of those make a day, counted from sunrise.
+  const ghati = (h, [rise]) => { const t = ((h - rise) % 24 + 24) % 24 / .4 + 1e-6; return { n: Math.floor(t) % 60, p: t % 1 }; };
+  const bowl = ({ n, p }, { size = 520 } = {}) => {
+    const y = -24 + p * 27 + (p > .9 ? (p - .9) * 240 : 0), R = 36, top = 6;
+    const lit = (a, b) => { let d = ''; for (let i = a; i < b; i++) { const q = (i + .5) / 60 * TAU - Math.PI / 2; d += dot(Math.cos(q) * 100, Math.sin(q) * 100, (i + 1) % 15 ? 2 : 3.4); } return d; };
+    const waves = list(8, r => list(17, i => { const x = -96 + i * 12 + (r % 2) * 6, v = top + 12 + r * 10; return [6, 3.6, 1.4].map(k => `M${f(x - k)} ${v}A${k} ${k} 0 0 1 ${f(x + k)} ${v}`).join(''); }));
+    const inside = y + R - R * p;
+    return box('-110 -110 220 220', `<clipPath id="gh${size}"><circle r="88"/></clipPath><clipPath id="gb${size}"><path d="${Mark.bowl(0, R - 3)}" transform="translate(0 ${f(y)})"/></clipPath>` + P(lit(0, n + 1), RED) + P(lit(n + 1, 60), INK, ' opacity=".3"') +
+      `<g clip-path="url(#gh${size})"><path d="M-90 ${top}H90V90H-90Z" fill="${BLU}"/>${L(waves, CREAM, .8, ' opacity=".6"')}<g transform="translate(0 ${f(y)})">${P(Mark.bowl(0, R), INK)}${P(Mark.bowl(0, R - 3), '#E0A93F')}</g><g clip-path="url(#gb${size})"><path d="M-40 ${f(inside)}H40V90H-40Z" fill="${BLU}"/></g>` +
+      `<g transform="translate(0 ${f(y)})">${P('M-39 -2.5h78v3.5h-78z', INK)}${P(list(9, i => dot(-28 + i * 7, 5, .9)), INK)}${P(dot(0, R - 1.5, 1.8), CREAM)}</g>${L(`M-90 ${top}H${y < top ? -R : 90}${y < top ? `M${R} ${top}H90` : ''}`, INK, 1.4)}</g>` + L(dot(0, 0, 88), INK, 2.4) + L(dot(0, 0, 92.5), INK, .6), size);
+  };
+
+  // The moon. Thirty tithis make a lunar month, and each is twelve degrees of distance between the moon and the sun.
+  const TITHI = ['Pratipada', 'Dwitiya', 'Tritiya', 'Chaturthi', 'Panchami', 'Shashthi', 'Saptami', 'Ashtami', 'Navami', 'Dashami', 'Ekadashi', 'Dwadashi', 'Trayodashi', 'Chaturdashi'];
+  const moonAt = d => { const n = days(d), s = x => Math.sin(x * RAD), M = 134.963 + 13.064993 * n, D = 297.85 + 12.190749 * n, F = 93.272 + 13.22935 * n, G = 357.529 + .98560028 * n, lon = 218.316 + 13.176396 * n + 6.289 * s(M) + 1.274 * s(2 * D - M) + .658 * s(2 * D) + .214 * s(2 * M) - .186 * s(G) - .114 * s(2 * F), e = ((lon - sunLon(n)) % 360 + 360) % 360, i = Math.floor(e / 12) % 30; return { e, i, name: i === 14 ? 'Purnima, the full moon' : i === 29 ? 'Amavasya, the new moon' : TITHI[i % 15] + (i < 15 ? ', with the moon growing' : ', with the moon shrinking') }; };
+  const lune = (e, r) => { const w = e <= 180, q = w ? e : 360 - e, c = Math.cos(q * RAD); return `M0 ${-r}A${r} ${r} 0 0 ${w ? 1 : 0} 0 ${r}A${f(Math.max(.01, Math.abs(c) * r))} ${r} 0 0 ${(c > 0) === w ? 0 : 1} 0 ${-r}Z`; };
+  const PALE = { base: '#F4F2EB', line: '#8d877a', dot: '#A3452E', leafA: '#b9b2a2', leafB: '#57616A', tooth: '#a59d8b', wave: '#57616A', hub: '#BC8D43' };
+  const moon = ({ e, i }, { size = 520 } = {}) => box('-110 -110 220 220', P(dot(0, 0, 72), '#2b2924') + `<clipPath id="mo"><path d="${lune(e, 72)}"/></clipPath><g clip-path="url(#mo)"><g transform="scale(.72)">${Mark.sunSvg(PALE)}</g></g>` + L(dot(0, 0, 72), CREAM, .8) +
+    list(30, k => { const a = (k + .5) / 30 * TAU - Math.PI / 2; return `<g transform="translate(${pt(92, a)})">${P(dot(0, 0, 6.4), '#3a3731')}${P(lune(k * 12 + 6, 6.4), k === i ? GLD : CREAM)}${k === i ? L(dot(0, 0, 8.6), GLD, 1.3) : ''}</g>`; }) + L(dot(0, 0, 80), CREAM, .5) + L(dot(0, 0, 104), CREAM, .5), size);
+  // the moon on its own: small in the footer, and on the browser tab after dark
+  const icon = (e, { dark = '#4a463e', pale = CREAM } = {}) => `<svg viewBox="-54 -54 108 108" aria-hidden="true">${P(dot(0, 0, 50), dark)}${P(lune(e, 50), pale)}</svg>`;
+  const tab = e => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 160"><rect x="-80" y="-80" width="160" height="160" rx="34" fill="#151412"/>${P(dot(0, 0, 54), '#4a463e')}${P(lune(e, 54), CREAM)}</svg>`;
+
+  return { konark, horses, DAYS, lotus, twelve, month, ADITYA, five, count, SIGN, ghati, bowl, moonAt, moon, icon, tab };
 })();
