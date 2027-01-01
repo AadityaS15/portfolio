@@ -1,5 +1,5 @@
 /* Black, cream and heavy capitals, from his own intro deck. The brand has no colour of its own; the colour comes from the work. */
-:root{color-scheme:only light;--ink:#151412;--cream:#F4F2EB;--hi:"Anek Devanagari","Noto Sans Devanagari",sans-serif}
+:root{--u:clamp(1.9px,.19vw,2.8px);color-scheme:only light;--ink:#151412;--cream:#F4F2EB;--hi:"Anek Devanagari","Noto Sans Devanagari",sans-serif}
 @font-face{font-family:Ipa;src:url(font/ipa.woff2) format("woff2")}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}

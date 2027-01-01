@@ -16,5 +16,5 @@ Then go to http://127.0.0.1:8000.
 - `site.css` has the styles that all sections share. The rest sit next to the section they belong to.
 - `js/mark.js` draws the cut sun, the border and the circle sequence.
 - `js/suns.js` draws the Konark wheel, the seven horses and the lotus. They follow the time in Delhi.
-- `js/home.js` runs the home page: the opening, the contents list, and how one project blends into the next.
+- `js/home.js` runs the home page: the opening, the contents list, and how one project comes up over the last one like water.
 - `js/pages.js` runs the project pages. `cheriyal`, `ank` and `atka` hold the working parts of those three.
