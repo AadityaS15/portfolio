@@ -76,14 +76,15 @@ window.Suns = (() => {
   const days = d => d / 864e5 + 2440587.5 - 2451545, sunLon = n => { const g = (357.529 + .98560028 * n) * RAD; return 280.46 + .9856474 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g); };
   // The water clock. A bowl with a hole in it takes 24 minutes to sink, and sixty of those make a day, counted from sunrise.
   const ghati = (h, [rise]) => { const t = ((h - rise) % 24 + 24) % 24 / .4 + 1e-6; return { n: Math.floor(t) % 60, p: t % 1 }; };
-  const bowl = ({ n, p }, { size = 520 } = {}) => {
-    const y = -24 + p * 27 + (p > .9 ? (p - .9) * 240 : 0), R = 36, top = 6;
+  // where the bowl is, where the water inside it is, and the piece of surface you can still see
+  const sunk = p => { const y = -24 + p * 27 + (p > .9 ? (p - .9) * 240 : 0); return { y: f(y), in: f(y + 36 - 36 * p), line: `M-90 6H${y < 6 ? -36 : 90}${y < 6 ? 'M36 6H90' : ''}` }; };
+  const bowl = ({ n, p }, { size = 520, disc = '' } = {}) => {
+    const { y, in: inside, line } = sunk(p), R = 36, top = 6;
     const lit = (a, b) => { let d = ''; for (let i = a; i < b; i++) { const q = (i + .5) / 60 * TAU - Math.PI / 2; d += dot(Math.cos(q) * 100, Math.sin(q) * 100, (i + 1) % 15 ? 2 : 3.4); } return d; };
     const waves = list(8, r => list(17, i => { const x = -96 + i * 12 + (r % 2) * 6, v = top + 12 + r * 10; return [6, 3.6, 1.4].map(k => `M${f(x - k)} ${v}A${k} ${k} 0 0 1 ${f(x + k)} ${v}`).join(''); }));
-    const inside = y + R - R * p;
-    return box('-110 -110 220 220', `<clipPath id="gh${size}"><circle r="88"/></clipPath><clipPath id="gb${size}"><path d="${Mark.bowl(0, R - 3)}" transform="translate(0 ${f(y)})"/></clipPath>` + P(lit(0, n + 1), RED) + P(lit(n + 1, 60), INK, ' opacity=".3"') +
-      `<g clip-path="url(#gh${size})"><path d="M-90 ${top}H90V90H-90Z" fill="${BLU}"/>${L(waves, CREAM, .8, ' opacity=".6"')}<g transform="translate(0 ${f(y)})">${P(Mark.bowl(0, R), INK)}${P(Mark.bowl(0, R - 3), '#E0A93F')}</g><g clip-path="url(#gb${size})"><path d="M-40 ${f(inside)}H40V90H-40Z" fill="${BLU}"/></g>` +
-      `<g transform="translate(0 ${f(y)})">${P('M-39 -2.5h78v3.5h-78z', INK)}${P(list(9, i => dot(-28 + i * 7, 5, .9)), INK)}${P(dot(0, R - 1.5, 1.8), CREAM)}</g>${L(`M-90 ${top}H${y < top ? -R : 90}${y < top ? `M${R} ${top}H90` : ''}`, INK, 1.4)}</g>` + L(dot(0, 0, 88), INK, 2.4) + L(dot(0, 0, 92.5), INK, .6), size);
+    return box('-110 -110 220 220', (disc && P(dot(0, 0, 109), disc)) + `<clipPath id="gh${size}"><circle r="88"/></clipPath><clipPath id="gb${size}"><path class="by" d="${Mark.bowl(0, R - 3)}" transform="translate(0 ${y})"/></clipPath>` + P(lit(0, n + 1), RED) + P(lit(n + 1, 60), INK, ' opacity=".3"') +
+      `<g clip-path="url(#gh${size})"><path d="M-90 ${top}H90V90H-90Z" fill="${BLU}"/>${L(waves, CREAM, .8, ' opacity=".6"')}<g class="by" transform="translate(0 ${y})">${P(Mark.bowl(0, R), INK)}${P(Mark.bowl(0, R - 3), '#E0A93F')}</g><g clip-path="url(#gb${size})"><path class="bi" d="M-40 ${inside}H40V90H-40Z" fill="${BLU}"/></g>` +
+      `<g class="by" transform="translate(0 ${y})">${P('M-39 -2.5h78v3.5h-78z', INK)}${P(list(9, i => dot(-28 + i * 7, 5, .9)), INK)}${P(dot(0, R - 1.5, 1.8), CREAM)}</g>${L(line, INK, 1.4, ' class="bl"')}</g>` + L(dot(0, 0, 88), INK, 2.4) + L(dot(0, 0, 92.5), INK, .6), size);
   };
 
   // The moon. Thirty tithis make a lunar month, and each is twelve degrees of distance between the moon and the sun.
@@ -97,5 +98,5 @@ window.Suns = (() => {
   const icon = (e, { dark = '#4a463e', pale = CREAM } = {}) => `<svg viewBox="-54 -54 108 108" aria-hidden="true">${P(dot(0, 0, 50), dark)}${P(lune(e, 50), pale)}</svg>`;
   const tab = e => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 160"><rect x="-80" y="-80" width="160" height="160" rx="34" fill="#151412"/>${P(dot(0, 0, 54), '#4a463e')}${P(lune(e, 54), CREAM)}</svg>`;
 
-  return { konark, horses, DAYS, lotus, twelve, month, ADITYA, five, count, SIGN, ghati, bowl, moonAt, moon, icon, tab };
+  return { konark, horses, DAYS, lotus, twelve, month, ADITYA, five, count, SIGN, ghati, bowl, sunk, moonAt, moon, icon, tab };
 })();

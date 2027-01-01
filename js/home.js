@@ -113,10 +113,10 @@ const DELHI = [28.6139, 77.209], sunAt = (day, rise) => { const r = Math.PI / 18
 const hour = d => new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(d), near = d => hour(new Date(+d + 3e4));
 // How open the lotus is. It starts half an hour before sunrise and has shut an hour after sunset.
 const daylight = (t, up, down) => soft(S(t, up - 18e5, +up + 54e5)) * (1 - soft(S(t, down - 36e5, +down + 36e5)));
-let light = 1, beadAt = -1, moonWas = ''; const Su = Suns, tabIcon = document.querySelector('link[rel=icon]'), dayIcon = tabIcon.href;
+let light = 1, beadAt = -1, moonWas = '', cupN = 0; const Su = Suns, tabIcon = document.querySelector('link[rel=icon]'), dayIcon = tabIcon.href;
 const clock = () => { const now = new Date(), ist = new Date(+now + 198e5), noon = Math.floor(ist / 864e5) * 864e5 + 234e5, up = sunAt(noon, 1), down = sunAt(noon, 0), h = ist / 36e5 % 24, bead = Math.floor(h * 20);
   $('delhi').textContent = `It’s ${hour(now)} here. ` + (now < up ? `The sun comes up at ${near(up)}.` : now < down ? `The sun goes down at ${near(down)}.` : `The sun comes up at ${near(sunAt(noon + 864e5, 1))}.`);
-  light = daylight(now, up, down);
+  light = daylight(now, up, down); cupN = Su.ghati(h, [(+up + 198e5) / 36e5 % 24]).n;
   // after sunset the tab shows tonight's moon, and in the morning it's my mark again
   const moon = Su.moonAt(+now), night = now < up || now > down, key = (night ? 'n' : 'd') + Math.round(moon.e); if (key !== moonWas) { moonWas = key; tabIcon.href = night ? 'data:image/svg+xml,' + encodeURIComponent(Su.tab(moon.e)) : dayIcon; $('moon').innerHTML = Su.icon(moon.e, { dark: M.INK, pale: '#E8C36A' }); $('moon-t').textContent = moon.name.split(',')[0] + '.'; }
   if (bead === beadAt) return; beadAt = bead; $('wheel').innerHTML = Su.konark(h, { ground: M.CREAM }); $('horses').innerHTML = Su.horses(ist.getUTCDay(), { now: '#D9653F' });
@@ -168,16 +168,19 @@ const paint = () => {
   here = at(.9) > .5 ? i + 1 : i; if (key === painted) return; painted = key;
   for (let r = 0; r < 64; r++) { const k = at(1 - r / 63), c = toPx(A0.map((a, j) => mixN(a, B0[j], k))); rows.data.set([c[0], c[1], c[2], 255], r * 4); } soil.putImageData(rows, 0, 0);
 };
-// A bowl floats on the edge between two projects and goes under while you scroll. It's tied to the scroll, so nobody has to wait for it.
-const cup = $('ghati'), cupB = [...cup.querySelectorAll('.b')], cupW = cup.querySelector('.w'), cupL = cup.querySelector('.l'), cupR = cup.querySelector('.r'); let cupAt = '';
+// The water clock between two projects. It's the same drawing as in its story. The bowl fills as you scroll, and when it goes under, one more bead lights up.
+// The drawing is made once for each pair of projects, and after that only the bowl, the water in it and the surface move.
+const cup = $('ghati'), cupIn = cup.firstElementChild; let cupAt = '', cupFor = -1, cupParts = null, cupGone = 0;
 const dip = () => {
-  let k = -1, s = 0; for (let i = 1; i < jobs.length; i++) { const v = topOf(jobs[i]); if (v > .1 && v < .8) { k = i; s = v; } }
-  const o = k < 0 ? 0 : soft(S(s, .34, .47)) * (1 - soft(S(s, .64, .78))), key = k + ':' + s.toFixed(3); if (key === cupAt) return; cupAt = key; cup.style.opacity = o; cup.style.visibility = o < .02 ? 'hidden' : 'visible'; cup.style.pointerEvents = o > .4 ? 'auto' : 'none'; if (o < .02) return;
-  const p = S(s, .37, .67), under = S(p, .78, 1), d = -30 + p * 26 + under * under * 62, mid = H * (1 - (s * (1 + EDGE) - EDGE / 2)), w = cup.clientWidth, part = d < 2 ? Math.sqrt(Math.max(0, 42 * 42 - Math.min(42, Math.max(0, -d)) ** 2)) : 47 * (1 - S(d, 2, 14));
-  cup.style.color = stops[at2(s) > .5 ? k + 1 : k].f; cup.style.transform = `translate(${W / 2 - w / 2}px,${mid - w * .27}px)`;
-  cupB.forEach(b => b.setAttribute('transform', `translate(0 ${d})`)); cupW.setAttribute('transform', `translate(0 ${40 * (1 - p)})`); cupL.setAttribute('d', `M-104 0H${-part}M${part} 0H104`); cupR.style.opacity = 1 - under * .5;
+  let k = -1, s = 0; for (let i = 1; i < jobs.length; i++) { const v = topOf(jobs[i]); if (v > .1 && v < .9) { k = i; s = v; } }
+  const o = k < 0 ? 0 : soft(S(s, .3, .42)) * (1 - (phone ? soft(S(s, .54, .64)) : soft(S(s, .68, .8)))), key = k + ':' + s.toFixed(3); if (key === cupAt) return; cupAt = key;
+  cup.style.opacity = o; cup.style.visibility = o < .02 ? 'hidden' : 'visible'; cup.style.pointerEvents = o > .4 ? 'auto' : 'none'; if (o < .02) return;
+  const p = C((s - .36) / (phone ? .19 : .3)), gone = p > .985 ? 1 : 0;
+  if (k !== cupFor || gone !== cupGone) { cupFor = k; cupGone = gone; cupIn.innerHTML = Su.bowl({ n: (cupN + gone) % 60, p }, { size: 300, disc: M.CREAM }); cupParts = { y: [...cupIn.querySelectorAll('.by')], in: cupIn.querySelector('.bi'), line: cupIn.querySelector('.bl') }; }
+  const q = Su.sunk(p), w = cupIn.clientWidth, mid = H * (1 - (s * (1 + EDGE) - EDGE / 2));
+  cupParts.y.forEach(e => e.setAttribute('transform', `translate(0 ${q.y})`)); cupParts.in.setAttribute('d', `M-40 ${q.in}H40V90H-40Z`); cupParts.line.setAttribute('d', q.line);
+  cup.style.transform = `translate(${W / 2 - w / 2}px,${H / 2 + (mid - H / 2) * .45 - w / 2}px) scale(${.9 + .1 * o})`;
 };
-const at2 = s => { const x = C((s * (1 + EDGE) - .39) / EDGE); return x * x * (3 - 2 * x); };
 // How much of a project shows. It fades in as it comes up, and it's nearly gone by the time the next one's edge reaches it
 const shown = (e, k) => { const a = topOf(e), b = topOf(into[k + 1]), o = soft(S(a, .3, .74)) * (1 - soft(S(b, .14, .56))), pin = e.firstElementChild; if (fresh(e, o + b)) { pin.style.opacity = o; pin.style.visibility = o < .004 ? 'hidden' : ''; pin.style.transform = calm || b <= 0 ? '' : `translateY(${-b * H * .05}px)`; e.classList.toggle('away', o < .35); } return S(a, .34, .94); };
 const runs = e => { const k = jobs.indexOf(e); return Math.max(1, T(into[k + 1]) - H - T(e)); };   // how far you scroll while a project is alone on the screen
