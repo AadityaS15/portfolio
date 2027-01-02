@@ -1,4 +1,4 @@
-// The project pages. Each one is built the first time somebody opens it.
+// The project pages. Each one has its own file, and its moving parts are built the first time somebody opens it.
 window.Pages = (() => {
   const $ = i => document.getElementById(i), once = fn => { let done = 0; return () => { if (!done) { done = 1; fn(); } }; };
   const copyText = async (b, text, label) => { try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn’t copy here'; } setTimeout(() => b.textContent = label, 1800); };
@@ -82,7 +82,7 @@ window.Pages = (() => {
   });
 
   return {
-    all: { '#cheriyal-studio': ['Cheriyal Studio', cheriyal], '#unacademy-plus': ['Unacademy Plus', unacademy], '#ank-house-numbers': ['Ank', ank], '#atka-stuck-payment': ['Atka', atka] },
+    all: { '/cheriyal-studio': { build: cheriyal }, '/unacademy-plus': { build: unacademy }, '/ank-house-numbers': { build: ank }, '/atka-stuck-payment': { build: atka } },
     cloth: (b, g, k = 1) => `<path d="${b.vine}" fill="none" stroke="${g.vine}" stroke-width="${3.4 * k}"/><path d="${b.leaves}" fill="${g.leaf}"/><path d="${b.petals}" fill="${g.petal}" stroke="#120A07" stroke-width="${1.3 * k}"/><path d="${b.inner}" fill="${g.inner}" stroke="#120A07" stroke-width="${.8 * k}"/><path d="${b.heart}" fill="${g.heart}"/><path d="${b.seed}" fill="${g.seed}"/><path d="${b.dots}" fill="${g.dot}"/>`
   };
 })();
